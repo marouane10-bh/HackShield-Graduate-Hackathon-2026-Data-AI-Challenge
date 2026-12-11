@@ -19,7 +19,7 @@
       "target": "../sample-claim/repair-estimate.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.3116229927400127
+      "duration_ms": 0.3691040037665516
     },
     {
       "agent": "arbiter",
@@ -30,20 +30,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.18,
-    "form_agent": 0.19,
-    "specialists_parallel": 0.68,
+    "validation": 0.19,
+    "form_agent": 0.2,
+    "specialists_parallel": 0.71,
     "image_agent": 0,
-    "document_agent": 0.31,
-    "contract_reasoner": 0.92,
-    "consistency_auditor": 0.05,
+    "document_agent": 0.37,
+    "contract_reasoner": 0.75,
+    "consistency_auditor": 0.04,
     "fraud_aggregator": 0.03,
-    "arbiter": 0.33,
-    "citation_validator": 0.05,
+    "arbiter": 0.27,
+    "citation_validator": 0.04,
     "letter_writer": 0.0,
-    "schema_check": 1.82
+    "schema_check": 1.8
   },
-  "total_ms": 4.46,
+  "total_ms": 4.2,
   "citation_errors": [
     []
   ],

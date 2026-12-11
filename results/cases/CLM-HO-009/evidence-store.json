@@ -125,7 +125,7 @@
     {
       "evidence_id": "ev-pdf-estimate-side-small-amount",
       "source_type": "pdf",
-      "source_ref": "pieces/estimate-side-small.txt#Montant total",
+      "source_ref": "pieces/estimate-side-small.txt#Montant total TTC",
       "claim": "Le devis DEV-H09 indique un montant total de 2000 EUR.",
       "confidence": 0.97,
       "attributes": {

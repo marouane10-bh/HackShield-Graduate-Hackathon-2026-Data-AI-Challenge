@@ -19,14 +19,14 @@
       "target": "pieces/blank-photo.svg",
       "state": "low_quality",
       "detail": "almost uniform image (blank or overexposed)",
-      "duration_ms": 13.116329006152228
+      "duration_ms": 13.507812007446773
     },
     {
       "agent": "document",
       "target": "pieces/estimate-side-door.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.723679011571221
+      "duration_ms": 0.26487700233701617
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.22,
-    "form_agent": 0.12,
-    "specialists_parallel": 13.46,
-    "image_agent": 13.12,
-    "document_agent": 0.72,
-    "contract_reasoner": 0.77,
+    "validation": 0.24,
+    "form_agent": 0.14,
+    "specialists_parallel": 13.84,
+    "image_agent": 13.51,
+    "document_agent": 0.26,
+    "contract_reasoner": 0.71,
     "consistency_auditor": 0.03,
     "fraud_aggregator": 0.01,
-    "arbiter": 0.46,
+    "arbiter": 0.43,
     "citation_validator": 0.04,
-    "letter_writer": 0.0,
-    "schema_check": 1.04
+    "letter_writer": 0.01,
+    "schema_check": 1.22
   },
-  "total_ms": 16.29,
+  "total_ms": 16.84,
   "citation_errors": [
     []
   ],

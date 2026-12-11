@@ -19,14 +19,14 @@
       "target": "pieces/side-scratch-small.svg",
       "state": "ok",
       "detail": "minor (0.31%)",
-      "duration_ms": 15.05144199472852
+      "duration_ms": 15.548437993857078
     },
     {
       "agent": "document",
       "target": "pieces/estimate-side-small.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.7364419871009886
+      "duration_ms": 1.4658389991382137
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.19,
-    "form_agent": 0.12,
-    "specialists_parallel": 15.43,
-    "image_agent": 15.05,
-    "document_agent": 0.74,
-    "contract_reasoner": 0.67,
+    "validation": 0.29,
+    "form_agent": 0.17,
+    "specialists_parallel": 15.96,
+    "image_agent": 15.55,
+    "document_agent": 1.47,
+    "contract_reasoner": 0.61,
     "consistency_auditor": 0.04,
     "fraud_aggregator": 0.02,
-    "arbiter": 0.24,
+    "arbiter": 0.19,
     "citation_validator": 0.02,
     "letter_writer": 0.0,
-    "schema_check": 1.01
+    "schema_check": 0.86
   },
-  "total_ms": 17.91,
+  "total_ms": 18.34,
   "citation_errors": [
     []
   ],

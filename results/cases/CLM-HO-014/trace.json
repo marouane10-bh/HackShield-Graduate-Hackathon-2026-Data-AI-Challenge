@@ -23,20 +23,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.04,
-    "form_agent": 0.21,
-    "specialists_parallel": 0.32,
+    "validation": 0.03,
+    "form_agent": 0.17,
+    "specialists_parallel": 0.28,
     "image_agent": 0,
     "document_agent": 0,
-    "contract_reasoner": 0.63,
+    "contract_reasoner": 0.75,
     "consistency_auditor": 0.02,
     "fraud_aggregator": 0.01,
-    "arbiter": 0.16,
-    "citation_validator": 0.02,
+    "arbiter": 0.18,
+    "citation_validator": 0.03,
     "letter_writer": 0.0,
-    "schema_check": 0.81
+    "schema_check": 0.9
   },
-  "total_ms": 2.39,
+  "total_ms": 2.53,
   "citation_errors": [
     []
   ],

@@ -1,0 +1,162 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{metropolis}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[french]{babel}
+\usepackage{booktabs,tikz}\usetikzlibrary{positioning,arrows.meta}
+\setbeamertemplate{frame footer}{VeriClaim -- équipe predestinato -- données 100\,\% synthétiques}
+\title{VeriClaim}
+\subtitle{Du dossier de sinistre à une décision vérifiable}
+\author{Équipe predestinato}
+\institute{HackShield Graduate Hackathon 2026 -- Data \& AI Challenge}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{frame}{Le problème, notre réponse}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Problème}
+\begin{itemize}
+\item Photos, formulaires, devis : à croiser à la main
+\item Une décision d'assurance doit être \alert{justifiable}
+\item Un LLM qui « regarde tout » hallucine sans trace
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{VeriClaim (niveau intermédiaire +)}
+\begin{itemize}
+\item 3 modalités $\to$ un EvidenceStore typé
+\item Arbitre \alert{aveugle} aux pièces brutes
+\item Chaque affirmation cite une preuve qui existe
+\item Doute $\Rightarrow$ humain ; 100\,\% local, 0\,EUR
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Architecture : le coordinateur est du code}
+\centering\footnotesize
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={draw,rounded corners,align=center,fill=white}, >={Stealth}]
+\node (val) {Validation\\Pydantic};
+\node[right=of val, fill=orange!15] (orc) {Orchestrateur\\déterministe};
+\node[above right=2mm and 6mm of orc] (img) {Image\\(pixels)};
+\node[right=6mm of orc] (doc) {Devis\\.txt/.pdf};
+\node[below right=2mm and 6mm of orc] (frm) {Formulaire\\+ police};
+\node[right=of doc, fill=orange!25] (es) {Evidence-\\Store};
+\node[right=of es] (an) {Contrat BM25\\Cohérence\\Fraude};
+\node[right=of an, fill=orange!15] (arb) {Arbitre\\aveugle};
+\node[below=6mm of arb] (cit) {Validateur\\citations};
+\node[left=of cit] (out) {Décision\\+ lettre};
+\draw[->] (val)--(orc); \draw[->] (orc)--(img); \draw[->] (orc)--(doc); \draw[->] (orc)--(frm);
+\draw[->] (img)-|(es); \draw[->] (doc)--(es); \draw[->] (frm)-|(es); \draw[->] (es)--(an); \draw[->] (an)--(arb);
+\draw[->] (arb)--(cit); \draw[->] (cit)--(out);
+\end{tikzpicture}
+\vspace{3mm}
+\begin{itemize}\small
+\item Image et devis en parallèle ; chaque panne devient un \alert{état} : \texttt{invalid\_input}, \texttt{low\_quality},
+\texttt{extraction\_failed}, \texttt{citation\_invalid}, \texttt{needs\_human\_review}
+\item Une pièce inutilisable est écrite dans l'EvidenceStore : l'arbitre sait qu'elle manque
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Démo 1 -- dossier normal \texttt{CLM-SYN-001}}
+\small
+\begin{itemize}
+\item Décision : \textbf{covered}, route \textbf{automatic}, score de fraude 0.00, confiance 0.9
+\item Montant éligible : \textbf{1550\,EUR}
+\item Collision couverte (C-01). Montant eligible = devis 1850 EUR - franchise 300 EUR = 1550 EUR (C-05).
+\item Citations : \texttt{\footnotesize ev-form-incident-date, ev-policy-period, ev-image-damage-left-side-damage, ev-pdf-repair-estimate-amount, ev-policy-deductible, ev-contract-coverage-finding, C-01, C-05}
+\end{itemize}
+\vfill\footnotesize Commande : \texttt{bash scripts/demo.sh} -- sorties dans \texttt{results/cases/CLM-SYN-001/}
+\end{frame}
+
+\begin{frame}{Démo 2 -- dossier suspect \texttt{CLM-SYN-003}}
+\small
+Décision \textbf{undetermined} -- route \textbf{fraud\_review} -- score 0.74 (high)
+\begin{itemize}\footnotesize
+\item \texttt{timing (+0.45) : devis anterieur a la date du sinistre}
+\item \texttt{amount\_extreme (+0.15) : montant declare superieur au double du devis}
+\item \texttt{amount\_major (+0.35) : ecart important entre montant declare et devis}
+\item \texttt{severity (+0.15) : gravite declaree superieure a la gravite visible}
+\end{itemize}
+\begin{alertblock}{Pas d'accusation automatique}
+Contradictions materielles (3) et score 0.74 : transmission en revue fraude (C-04). Un signal de fraude n'est pas une preuve de fraude.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Cas dégradés : le graphe va toujours jusqu'au bout}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule Perturbation & Route & État \\ \midrule
+devis retire du dossier & human\_review & needs\_human\_review \\
+photo corrompue (octets aleatoires) & human\_review & needs\_human\_review \\
+devis illisible (binaire) & human\_review & needs\_human\_review \\
+date du sinistre deplacee apres la fin de police & automatic & ok \\
+montant declare gonfle a 5000 EUR & fraud\_review & needs\_human\_review \\
+date du sinistre supprimee du formulaire & human\_review & invalid\_input \\
+arbitre qui invente ev-invented-proof et C-09 & human\_review & citation\_invalid \\
+arbitre qui tente de lire une piece brute & human\_review & citation\_invalid \\
+arbitre qui invente une citation au 1er essai seulement & automatic & ok \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Traçabilité vérifiée par le code}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Arbitre aveugle}
+\begin{itemize}\small
+\item reçoit une copie détachée de l'EvidenceStore
+\item hook \texttt{sys.addaudithook} : toute ouverture de fichier $\to$ rejet
+\item test : pièces supprimées après extraction $\Rightarrow$ même décision
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Validateur, 3 niveaux}
+\begin{itemize}\small
+\item existence : \texttt{ev-*} dans le store, \texttt{C-xx} dans le contrat \emph{et} récupéré
+\item identifiants inventés dans le texte libre
+\item cohérence : \texttt{covered} $\Rightarrow$ date, montant, période, franchise, C-01, C-05
+\end{itemize}
+\end{columns}
+\vspace{3mm}
+\small 158 citations, \alert{100\,\% existantes} ;
+0 erreur de schéma ; 3 régénérations ; 0 décision finale invalide
+\end{frame}
+
+\begin{frame}{Résultats mesurés}
+\centering\footnotesize
+\begin{tabular}{@{}lrlll@{}}
+\toprule Jeu & Cas & Décision & Routage & Citations requises \\ \midrule
+dev & 4 & 4/4 (100\,\%) & 4/4 (100\,\%) & 4/4 (100\,\%) \\
+heldout & 19 & 19/19 (100\,\%) & 19/19 (100\,\%) & 19/19 (100\,\%) \\
+perturbations & 16 & 16/16 (100\,\%) & 16/16 (100\,\%) & 16/16 (100\,\%) \\
+total & 39 & 39/39 (100\,\%) & 39/39 (100\,\%) & 39/39 (100\,\%) \\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}\footnotesize
+\item Extraction sur 8 devis aux formats variés : montant \alert{5/8},
+zone 7/8 à la 1\textsuperscript{re} exécution
+(dont 2 erreurs silencieuses) $\to$ 8/8 après correction (plus indépendant)
+\item Latence : moyenne 15\,ms, p95 25\,ms par dossier ; coût 0\,EUR
+\item Held-out écrit par nous, étiquettes committées avant exécution : robustesse, pas vérité de terrain
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ce que nous assumons}
+\small
+\textbf{\texttt{CLM-SYN-004} : risque high (0.71) au lieu de « faible »}
+\begin{itemize}\footnotesize
+\item devis daté avant la panne, sur la carrosserie (pas le moteur), 1850 vs 3100\,EUR : contradictions au sens de C-04
+\item refus correct (C-02) ; nous n'avons pas ajusté le système à l'étiquette
+\end{itemize}
+\textbf{Limites}
+\begin{itemize}\footnotesize
+\item vision = marquages rouges du kit, \alert{pas de vraies photos} ; vue tirée du nom de fichier
+\item pas d'OCR, contrat de 5 clauses, poids de fraude fixés à la main, pas d'audio
+\item suite : détecteur entraîné sur VehiDE via l'interface \texttt{DamageDetector}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[standout]
+Questions ?\\[4mm]
+\normalsize \texttt{python -m vericlaim evaluate} -- tout chiffre de cette présentation en sort
+\end{frame}
+\end{document}

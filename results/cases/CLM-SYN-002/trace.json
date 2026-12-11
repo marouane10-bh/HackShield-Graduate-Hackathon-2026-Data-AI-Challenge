@@ -19,7 +19,7 @@
       "target": "../sample-claim/damage-front-bumper.svg",
       "state": "ok",
       "detail": "none (0.00%)",
-      "duration_ms": 19.279792992165312
+      "duration_ms": 27.811651991214603
     },
     {
       "agent": "arbiter",
@@ -30,20 +30,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.15,
-    "form_agent": 0.5,
-    "specialists_parallel": 19.64,
-    "image_agent": 19.28,
+    "validation": 0.21,
+    "form_agent": 0.4,
+    "specialists_parallel": 28.24,
+    "image_agent": 27.81,
     "document_agent": 0,
-    "contract_reasoner": 0.63,
-    "consistency_auditor": 0.03,
+    "contract_reasoner": 0.69,
+    "consistency_auditor": 0.04,
     "fraud_aggregator": 0.03,
-    "arbiter": 0.31,
+    "arbiter": 0.37,
     "citation_validator": 0.03,
     "letter_writer": 0.0,
-    "schema_check": 0.77
+    "schema_check": 0.86
   },
-  "total_ms": 22.28,
+  "total_ms": 31.1,
   "citation_errors": [
     []
   ],

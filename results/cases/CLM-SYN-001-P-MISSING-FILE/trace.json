@@ -19,14 +19,14 @@
       "target": "data/sample-claim/damage-left-side.svg",
       "state": "ok",
       "detail": "moderate (2.06%)",
-      "duration_ms": 19.364164996659383
+      "duration_ms": 19.174685003235936
     },
     {
       "agent": "document",
       "target": "data/sample-claim/lost-estimate.txt",
       "state": "invalid_input",
       "detail": "file declared but not found",
-      "duration_ms": 0.06563600618392229
+      "duration_ms": 0.09304498962592334
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.35,
-    "form_agent": 0.18,
-    "specialists_parallel": 19.97,
-    "image_agent": 19.36,
-    "document_agent": 0.07,
-    "contract_reasoner": 0.52,
-    "consistency_auditor": 0.02,
-    "fraud_aggregator": 0.01,
-    "arbiter": 0.17,
-    "citation_validator": 0.02,
+    "validation": 0.38,
+    "form_agent": 0.17,
+    "specialists_parallel": 19.67,
+    "image_agent": 19.17,
+    "document_agent": 0.09,
+    "contract_reasoner": 0.86,
+    "consistency_auditor": 0.03,
+    "fraud_aggregator": 0.02,
+    "arbiter": 0.21,
+    "citation_validator": 0.03,
     "letter_writer": 0.0,
-    "schema_check": 0.73
+    "schema_check": 0.94
   },
-  "total_ms": 22.17,
+  "total_ms": 22.45,
   "citation_errors": [
     []
   ],

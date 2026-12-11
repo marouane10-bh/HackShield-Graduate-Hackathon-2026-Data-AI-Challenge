@@ -126,7 +126,7 @@
     {
       "evidence_id": "ev-pdf-repair-estimate-amount",
       "source_type": "pdf",
-      "source_ref": "data/sample-claim/repair-estimate.txt#Montant total",
+      "source_ref": "data/sample-claim/repair-estimate.txt#Montant total TTC",
       "claim": "Le devis DEV-001 indique un montant total de 1850 EUR.",
       "confidence": 0.97,
       "attributes": {

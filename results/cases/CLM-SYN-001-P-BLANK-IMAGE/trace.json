@@ -19,14 +19,14 @@
       "target": "<tmp>/blank.svg",
       "state": "low_quality",
       "detail": "almost uniform image (blank or overexposed)",
-      "duration_ms": 12.660255990340374
+      "duration_ms": 13.24096899770666
     },
     {
       "agent": "document",
       "target": "data/sample-claim/repair-estimate.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.7330770022235811
+      "duration_ms": 0.6317419902188703
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.29,
-    "form_agent": 0.14,
-    "specialists_parallel": 13.01,
-    "image_agent": 12.66,
-    "document_agent": 0.73,
-    "contract_reasoner": 0.56,
+    "validation": 0.31,
+    "form_agent": 0.13,
+    "specialists_parallel": 13.57,
+    "image_agent": 13.24,
+    "document_agent": 0.63,
+    "contract_reasoner": 0.67,
     "consistency_auditor": 0.03,
     "fraud_aggregator": 0.01,
-    "arbiter": 0.18,
+    "arbiter": 0.37,
     "citation_validator": 0.02,
     "letter_writer": 0.0,
-    "schema_check": 0.96
+    "schema_check": 0.92
   },
-  "total_ms": 15.36,
+  "total_ms": 16.17,
   "citation_errors": [
     []
   ],

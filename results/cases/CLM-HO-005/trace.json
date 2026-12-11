@@ -19,14 +19,14 @@
       "target": "pieces/front-damage.svg",
       "state": "ok",
       "detail": "moderate (2.31%)",
-      "duration_ms": 15.209058998152614
+      "duration_ms": 17.255698010558262
     },
     {
       "agent": "document",
       "target": "pieces/estimate-front.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.830012999358587
+      "duration_ms": 0.8166469924617559
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.21,
-    "form_agent": 0.14,
-    "specialists_parallel": 15.58,
-    "image_agent": 15.21,
-    "document_agent": 0.83,
-    "contract_reasoner": 0.73,
+    "validation": 0.18,
+    "form_agent": 0.13,
+    "specialists_parallel": 17.6,
+    "image_agent": 17.26,
+    "document_agent": 0.82,
+    "contract_reasoner": 0.68,
     "consistency_auditor": 0.03,
     "fraud_aggregator": 0.01,
-    "arbiter": 0.31,
+    "arbiter": 0.23,
     "citation_validator": 0.04,
     "letter_writer": 0.0,
-    "schema_check": 1.01
+    "schema_check": 0.99
   },
-  "total_ms": 18.23,
+  "total_ms": 20.08,
   "citation_errors": [
     []
   ],

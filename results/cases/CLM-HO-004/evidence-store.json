@@ -124,7 +124,7 @@
     {
       "evidence_id": "ev-pdf-estimate-front-amount",
       "source_type": "pdf",
-      "source_ref": "pieces/estimate-front.txt#Montant total",
+      "source_ref": "pieces/estimate-front.txt#Montant total TTC",
       "claim": "Le devis DEV-H05 indique un montant total de 2100 EUR.",
       "confidence": 0.97,
       "attributes": {

@@ -125,7 +125,7 @@
     {
       "evidence_id": "ev-pdf-estimate-rear-amount",
       "source_type": "pdf",
-      "source_ref": "pieces/estimate-rear.txt#Montant total",
+      "source_ref": "pieces/estimate-rear.txt#Montant total TTC",
       "claim": "Le devis DEV-H01 indique un montant total de 1200 EUR.",
       "confidence": 0.97,
       "attributes": {

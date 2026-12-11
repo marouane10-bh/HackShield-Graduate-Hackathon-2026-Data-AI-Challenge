@@ -124,7 +124,7 @@
     {
       "evidence_id": "ev-pdf-estimate-early-amount",
       "source_type": "pdf",
-      "source_ref": "pieces/estimate-early.txt#Montant total",
+      "source_ref": "pieces/estimate-early.txt#Montant total TTC",
       "claim": "Le devis DEV-H13 indique un montant total de 900 EUR.",
       "confidence": 0.97,
       "attributes": {

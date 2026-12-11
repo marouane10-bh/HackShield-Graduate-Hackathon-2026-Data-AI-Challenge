@@ -14,7 +14,7 @@
 \setlist{nosep,leftmargin=1.4em}
 \title{\color{accent}\textbf{VeriClaim}\\[2pt]\large Rapport final -- HackShield Graduate Hackathon 2026, Data \& AI Challenge}
 \author{Équipe \texttt{predestinato}}
-\date{Chiffres générés le 2026-12-11T20:27:03+00:00}
+\date{Chiffres générés le 2026-12-11T21:03:58+00:00}
 \begin{document}
 \maketitle
 \thispagestyle{fancy}
@@ -250,25 +250,45 @@ Décision : undetermined / human\_review -- Impossible de verifier la periode de
 \end{tabular}
 \end{center}
 
+\subsection*{Extraction des champs (exact match)}
+Vérité : valeurs réellement écrites dans chaque pièce (\texttt{data/heldout/extraction-truth*.json}).
+Les 18 pièces du kit et du held-out suivent un même gabarit ; nous avons donc ajouté
+8 devis aux formats variés, dont la vérité a été committée avant la première exécution.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule Champ & Kit + held-out & Variantes, 1\textsuperscript{re} exécution & Variantes, après correction \\ \midrule
+\texttt{estimate\_amount\_eur} & 8/8 & 5/8 & 8/8 \\
+\texttt{estimate\_date} & 8/8 & 8/8 & 8/8 \\
+\texttt{estimate\_zone} & 8/8 & 7/8 & 8/8 \\
+\texttt{reference} & 8/8 & 8/8 & 8/8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Images : image usable 9/9, damage detected 7/7, missing amount flagged 1/1, document unreadable flagged 1/1. Erreurs de la première exécution : \texttt{v3-en.txt} : estimate\_amount\_eur attendu 1250.0, obtenu 1.25; \texttt{v5-net.txt} : estimate\_amount\_eur attendu 980.0, obtenu None; \texttt{v6-subtotal.txt} : estimate\_amount\_eur attendu 1200.0, obtenu 1000.0; \texttt{v7-pieces.txt} : estimate\_zone attendu front, obtenu None. Deux d'entre elles étaient
+\emph{silencieuses} (montant anglais lu 1,25\,EUR au lieu de 1250 ; sous-total HT retenu au lieu du TTC) ;
+elles ont été corrigées et sont couvertes par des tests. Les variantes ayant servi à corriger, le score
+\og après correction\fg{} n'est plus une mesure indépendante.
+
 \section{Exploitation : latence, coût, pannes}
-Latence par dossier : moyenne 15.83\,ms, médiane 18.31\,ms, p95 26.32\,ms,
-max 35.91\,ms. Coût : pipeline 100\% local (CPU) : aucun appel a un service payant, soit 0.0\,EUR par dossier.
+Latence par dossier : moyenne 15.24\,ms, médiane 18.04\,ms, p95 25.0\,ms,
+max 35.02\,ms. Coût : pipeline 100\% local (CPU) : aucun appel a un service payant, soit 0.0\,EUR par dossier.
 
 \begin{center}\small
 \begin{tabular}[t]{@{}lr@{}}
 \toprule Étape & Moyenne (ms) \\ \midrule
-\texttt{arbiter} & 0.232 \\
-\texttt{citation\_validator} & 0.033 \\
-\texttt{consistency\_auditor} & 0.032 \\
-\texttt{contract\_reasoner} & 0.707 \\
-\texttt{document\_agent} & 0.629 \\
-\texttt{form\_agent} & 0.156 \\
-\texttt{fraud\_aggregator} & 0.018 \\
-\texttt{image\_agent} & 14.285 \\
+\texttt{arbiter} & 0.231 \\
+\texttt{citation\_validator} & 0.031 \\
+\texttt{consistency\_auditor} & 0.034 \\
+\texttt{contract\_reasoner} & 0.705 \\
+\texttt{document\_agent} & 0.590 \\
+\texttt{form\_agent} & 0.152 \\
+\texttt{fraud\_aggregator} & 0.016 \\
+\texttt{image\_agent} & 13.691 \\
 \texttt{letter\_writer} & 0.004 \\
-\texttt{schema\_check} & 1.079 \\
-\texttt{specialists\_parallel} & 14.689 \\
-\texttt{validation} & 0.214 \\
+\texttt{schema\_check} & 1.050 \\
+\texttt{specialists\_parallel} & 14.085 \\
+\texttt{validation} & 0.205 \\
 \bottomrule
 \end{tabular}\hspace{1.2cm}
 \begin{tabular}[t]{@{}l>{\raggedright\arraybackslash}p{6cm}@{}}
@@ -303,6 +323,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 python -m pytest                      # tests automatisés
 python -m vericlaim evaluate          # results/metrics.json + evaluation.md
 python scripts/build_report.py        # ce rapport
+python scripts/build_slides.py        # slides (docs/presentation_predestinato.pdf)
 bash scripts/demo.sh                  # démonstration
 \end{verbatim}
 \end{document}

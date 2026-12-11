@@ -19,14 +19,14 @@
       "target": "data/sample-claim/damage-left-side.svg",
       "state": "ok",
       "detail": "moderate (2.06%)",
-      "duration_ms": 20.211448005284183
+      "duration_ms": 23.96588299598079
     },
     {
       "agent": "document",
       "target": "data/sample-claim/repair-estimate.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.3537110023899004
+      "duration_ms": 0.33950900251511484
     },
     {
       "agent": "arbiter",
@@ -37,18 +37,18 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.32,
-    "form_agent": 0.16,
-    "specialists_parallel": 20.55,
-    "image_agent": 20.21,
-    "document_agent": 0.35,
-    "contract_reasoner": 0.72,
-    "consistency_auditor": 0.04,
-    "fraud_aggregator": 0.02,
-    "letter_writer": 0.0,
-    "schema_check": 0.93
+    "validation": 0.43,
+    "form_agent": 0.22,
+    "specialists_parallel": 24.6,
+    "image_agent": 23.97,
+    "document_agent": 0.34,
+    "contract_reasoner": 1.33,
+    "consistency_auditor": 0.06,
+    "fraud_aggregator": 0.03,
+    "letter_writer": 0.01,
+    "schema_check": 1.33
   },
-  "total_ms": 23.44,
+  "total_ms": 29.09,
   "citation_errors": [
     [
       "arbiter tried to access the file system: open repair-estimate.txt"

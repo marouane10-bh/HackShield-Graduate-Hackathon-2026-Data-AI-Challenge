@@ -51,6 +51,13 @@ python -m vericlaim evaluate
 
 # Tests automatisés
 python -m pytest
+
+# Rapport final PDF et présentation, régénérés depuis results/metrics.json (nécessite pdflatex)
+python scripts/build_report.py
+python scripts/build_slides.py
+
+# Démonstration de soutenance, suivant le format de SUBMISSION.md
+bash scripts/demo.sh
 ```
 
 Pour chaque dossier, `results/cases/<claim_id>/` contient quatre fichiers :
@@ -130,6 +137,7 @@ Ils proviennent de la dernière exécution, et les latences varient légèrement
 - **Arbitre défaillant.** Le cas `invented_citation` est rejeté puis routé en revue humaine. Le cas `flaky_arbiter` est rejeté, puis régénéré et accepté. Le cas `peeking_arbiter` est bloqué par le hook d'audit.
 - **Latence.** Environ 15 ms par dossier en moyenne et environ 27 ms au p95, sur un i5-1155G7. La rastérisation des images représente l'essentiel du temps.
 - **Coût.** 0 € par dossier : aucun appel à un service externe.
+- **Extraction des champs.** La mesure se fait en exact match contre `data/heldout/extraction-truth*.json`. Les 18 pièces du kit et du held-out sont toutes correctes, mais elles suivent un seul gabarit. Sur 8 devis aux formats variés, dont la vérité a été committée avant toute exécution, la **première exécution** a donné **5/8 pour le montant** et **7/8 pour la zone**. Deux de ces erreurs étaient silencieuses : un montant anglais « 1,250.00 » lu comme 1,25 €, et un sous-total HT retenu au lieu du TTC. Après correction, on obtient 8/8. Ces variantes ont servi à corriger : elles ne sont plus un test indépendant. Le score de la première exécution reste figé dans `results/extraction-variants-first-run.json`.
 
 **Ces chiffres ne valent que pour ces données.** Le jeu held-out a été écrit par l'équipe qui a écrit le code ; ses étiquettes ont été committées avant la première exécution (commit `b93ef94`). Il vérifie la couverture des règles et la robustesse. Ce n'est pas une vérité de terrain indépendante, et un 100 % sur 19 cas synthétiques ne prédit rien sur des dossiers réels.
 
@@ -141,6 +149,17 @@ L'étiquette officielle indique un risque de fraude « faible ». Le système re
 - il s'élève à 1850 €, contre 3100 € déclarés.
 
 La **décision** reste correcte : `not_covered`, routage automatique, clause C-02. Une exclusion ne donne lieu à aucune indemnité, donc les signaux sont seulement consignés pour audit. Le test `tests/test_official_cases.py::test_004_exclusion_and_documented_fraud_divergence` documente ce choix.
+
+## Livrables
+
+| Livrable | Emplacement |
+|---|---|
+| Code source | `vericlaim/` |
+| Tests | `tests/`, lancés par `python -m pytest` |
+| Résultats des cas synthétiques | `results/evaluation.md`, `results/metrics.json`, `results/cases/`, `results/example-decision.json` |
+| Rapport final | [docs/rapport_final_predestinato.pdf](docs/rapport_final_predestinato.pdf) |
+| Présentation | [docs/presentation_predestinato.pdf](docs/presentation_predestinato.pdf) et [docs/PRESENTATION.md](docs/PRESENTATION.md) (déroulé minuté) |
+| Checklist officielle | [SUBMISSION.md](SUBMISSION.md) |
 
 ## Réponses aux questions de soutenance
 
@@ -169,11 +188,11 @@ La **décision** reste correcte : `not_covered`, routage automatique, clause C-0
 
 ```text
 vericlaim/            code du prototype
-tests/                74 tests pytest (4 cas officiels, held-out, 16 perturbations, traçabilité, agents)
+tests/                tests pytest (4 cas officiels, held-out, 16 perturbations, traçabilité, agents)
 data/heldout/         19 cas held-out écrits par l'équipe, avec leurs étiquettes (voir son README)
 scripts/              générateur des pièces held-out, script de démonstration
 results/              métriques, rapport d'évaluation, sorties par dossier, example-decision.json
-docs/                 README d'origine du kit, rapport final PDF
+docs/                 rapport final PDF, présentation PDF + déroulé (PRESENTATION.md), README d'origine du kit
 requirements.txt      dépendances figées
 ```
 

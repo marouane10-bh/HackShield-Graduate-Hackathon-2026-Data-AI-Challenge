@@ -8,9 +8,9 @@
 - [x] au moins une decision avec citations verifiables ; -> `results/example-decision.json`, `results/cases/*/`
 - [x] score de fraude et explication des signaux ; -> `vericlaim/fraud.py`, `fraud_signals` de chaque decision
 - [x] cas d'erreur ou de revue humaine ; -> 16 perturbations (`vericlaim/perturb.py`), `bash scripts/demo.sh`
-- [x] evaluation avec protocole et chiffres ; -> `results/evaluation.md`, `results/metrics.json`, `docs/rapport_final_predestinato.pdf`
+- [x] evaluation avec protocole et chiffres ; -> `results/evaluation.md`, `results/metrics.json`, `docs/rapport_final_predestinato.pdf` (rapport final)
 - [x] limites, cout, latence et risques ; -> README (Limites), rapport section 7-8
-- [ ] presentation de 5 a 8 minutes ; (a preparer par l'equipe ; deroule de demo : `scripts/demo.sh`)
+- [x] presentation de 5 a 8 minutes ; -> `docs/presentation_predestinato.pdf` + deroule minute `docs/PRESENTATION.md` + `scripts/demo.sh` (a repeter a l'oral)
 - [x] aucune donnee personnelle ni secret dans le depot. (donnees 100 % synthetiques, aucun `.env`)
 
 ## Format de demonstration

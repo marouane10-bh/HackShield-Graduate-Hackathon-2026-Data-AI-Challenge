@@ -19,28 +19,28 @@
       "target": "damage-left-side.svg",
       "state": "ok",
       "detail": "moderate (2.06%)",
-      "duration_ms": 20.618843002012
+      "duration_ms": 20.870307998848148
     },
     {
       "agent": "image",
       "target": "damage-front-bumper.svg",
       "state": "ok",
       "detail": "none (0.00%)",
-      "duration_ms": 17.284964997088537
+      "duration_ms": 19.019275991013274
     },
     {
       "agent": "image",
       "target": "damage-rear-view.svg",
       "state": "ok",
       "detail": "none (0.05%)",
-      "duration_ms": 17.123942991020158
+      "duration_ms": 16.245184000581503
     },
     {
       "agent": "document",
       "target": "repair-estimate.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.6380209961207584
+      "duration_ms": 1.0795639973366633
     },
     {
       "agent": "arbiter",
@@ -51,20 +51,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.39,
-    "form_agent": 0.17,
-    "specialists_parallel": 55.45,
-    "image_agent": 55.03,
-    "document_agent": 0.64,
-    "contract_reasoner": 0.61,
+    "validation": 0.3,
+    "form_agent": 0.15,
+    "specialists_parallel": 56.64,
+    "image_agent": 56.13,
+    "document_agent": 1.08,
+    "contract_reasoner": 0.63,
     "consistency_auditor": 0.03,
     "fraud_aggregator": 0.01,
-    "arbiter": 0.21,
+    "arbiter": 0.18,
     "citation_validator": 0.02,
     "letter_writer": 0.0,
-    "schema_check": 1.04
+    "schema_check": 1.0
   },
-  "total_ms": 58.11,
+  "total_ms": 59.11,
   "citation_errors": [
     []
   ],

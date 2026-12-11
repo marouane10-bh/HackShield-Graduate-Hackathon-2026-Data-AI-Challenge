@@ -19,14 +19,14 @@
       "target": "pieces/side-door-damage.svg",
       "state": "ok",
       "detail": "moderate (2.39%)",
-      "duration_ms": 21.374392992584035
+      "duration_ms": 14.857354006380774
     },
     {
       "agent": "document",
       "target": "pieces/estimate-side-door.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.4884270019829273
+      "duration_ms": 1.706506998743862
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.28,
-    "form_agent": 0.2,
-    "specialists_parallel": 21.76,
-    "image_agent": 21.37,
-    "document_agent": 0.49,
-    "contract_reasoner": 0.58,
+    "validation": 0.26,
+    "form_agent": 0.15,
+    "specialists_parallel": 15.19,
+    "image_agent": 14.86,
+    "document_agent": 1.71,
+    "contract_reasoner": 0.61,
     "consistency_auditor": 0.03,
     "fraud_aggregator": 0.01,
-    "arbiter": 0.2,
-    "citation_validator": 0.02,
+    "arbiter": 0.23,
+    "citation_validator": 0.03,
     "letter_writer": 0.0,
-    "schema_check": 0.94
+    "schema_check": 1.38
   },
-  "total_ms": 24.21,
+  "total_ms": 18.06,
   "citation_errors": [
     []
   ],

@@ -1,6 +1,6 @@
 # Resultats d'evaluation VeriClaim
 
-Genere automatiquement par `python -m vericlaim evaluate` le 2026-12-11T20:27:03+00:00 (Python 3.12.3, Linux-6.17.9-76061709-generic-x86_64-with-glibc2.39).
+Genere automatiquement par `python -m vericlaim evaluate` le 2026-12-11T21:03:58+00:00 (Python 3.12.3, Linux-6.17.9-76061709-generic-x86_64-with-glibc2.39).
 
 ## Synthese par jeu
 
@@ -70,24 +70,56 @@ Distribution des scores de fraude :
 | CLM-SYN-004 | 0.714 | automatic |
 | CLM-SYN-003 | 0.742 | fraud_review |
 
+## Extraction des champs : pieces du kit et du held-out (18 pieces, exact match)
+
+| Champ | Exact | Total | Taux |
+|---|---:|---:|---:|
+| estimate_amount_eur | 8 | 8 | 100% |
+| estimate_date | 8 | 8 | 100% |
+| estimate_zone | 8 | 8 | 100% |
+| reference | 8 | 8 | 100% |
+| image_usable | 9 | 9 | 100% |
+| damage_detected | 7 | 7 | 100% |
+| missing_amount_flagged | 1 | 1 | 100% |
+| document_unreadable_flagged | 1 | 1 | 100% |
+
+Ces devis suivent tous le meme gabarit : ce score ne dit rien de documents reels heterogenes.
+
+## Extraction des champs : devis aux formats varies (apres correction) (8 pieces, exact match)
+
+| Champ | Exact | Total | Taux |
+|---|---:|---:|---:|
+| estimate_amount_eur | 8 | 8 | 100% |
+| estimate_date | 8 | 8 | 100% |
+| estimate_zone | 8 | 8 | 100% |
+| reference | 8 | 8 | 100% |
+
+Ces 8 variantes ont servi a corriger l'extracteur : elles ne sont plus un test independant.
+
+Premiere execution, avant correction (commit 6b9aff9, 2026-12-11T21:00:32+00:00) : estimate_amount_eur 5/8, estimate_date 8/8, estimate_zone 7/8, reference 8/8.
+- v3-en.txt : estimate_amount_eur attendu 1250.0, obtenu 1.25
+- v5-net.txt : estimate_amount_eur attendu 980.0, obtenu None
+- v6-subtotal.txt : estimate_amount_eur attendu 1200.0, obtenu 1000.0
+- v7-pieces.txt : estimate_zone attendu front, obtenu None
+
 ## Latence (115 executions, 5 repetitions, apres prechauffage)
 
-Moyenne 15.83 ms, mediane 18.31 ms, p95 26.32 ms, max 35.91 ms.
+Moyenne 15.24 ms, mediane 18.04 ms, p95 25.0 ms, max 35.02 ms.
 
 | Etape | Moyenne (ms) |
 |---|---:|
-| arbiter | 0.232 |
-| citation_validator | 0.033 |
-| consistency_auditor | 0.032 |
-| contract_reasoner | 0.707 |
-| document_agent | 0.629 |
-| form_agent | 0.156 |
-| fraud_aggregator | 0.018 |
-| image_agent | 14.285 |
+| arbiter | 0.231 |
+| citation_validator | 0.031 |
+| consistency_auditor | 0.034 |
+| contract_reasoner | 0.705 |
+| document_agent | 0.59 |
+| form_agent | 0.152 |
+| fraud_aggregator | 0.016 |
+| image_agent | 13.691 |
 | letter_writer | 0.004 |
-| schema_check | 1.079 |
-| specialists_parallel | 14.689 |
-| validation | 0.214 |
+| schema_check | 1.05 |
+| specialists_parallel | 14.085 |
+| validation | 0.205 |
 
 Cout : pipeline 100% local (CPU) : aucun appel a un service payant (0.0 EUR / dossier).
 

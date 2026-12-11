@@ -19,14 +19,14 @@
       "target": "<tmp>/corrupt.svg",
       "state": "low_quality",
       "detail": "undecodable image: ParseError",
-      "duration_ms": 0.9308959997724742
+      "duration_ms": 1.2430430069798604
     },
     {
       "agent": "document",
       "target": "data/sample-claim/repair-estimate.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.6141899939393625
+      "duration_ms": 0.7497900078305975
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.25,
-    "form_agent": 0.13,
-    "specialists_parallel": 1.28,
-    "image_agent": 0.93,
-    "document_agent": 0.61,
-    "contract_reasoner": 0.65,
+    "validation": 0.38,
+    "form_agent": 0.17,
+    "specialists_parallel": 1.55,
+    "image_agent": 1.24,
+    "document_agent": 0.75,
+    "contract_reasoner": 0.66,
     "consistency_auditor": 0.02,
     "fraud_aggregator": 0.01,
-    "arbiter": 0.18,
+    "arbiter": 0.38,
     "citation_validator": 0.03,
-    "letter_writer": 0.01,
-    "schema_check": 0.97
+    "letter_writer": 0.0,
+    "schema_check": 1.07
   },
-  "total_ms": 3.66,
+  "total_ms": 4.47,
   "citation_errors": [
     []
   ],

@@ -19,14 +19,14 @@
       "target": "data/sample-claim/damage-left-side.svg",
       "state": "ok",
       "detail": "moderate (2.06%)",
-      "duration_ms": 21.091016998980194
+      "duration_ms": 19.827546013402753
     },
     {
       "agent": "document",
       "target": "data/sample-claim/repair-estimate.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.622714011115022
+      "duration_ms": 0.8688219968462363
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.33,
-    "form_agent": 0.18,
-    "specialists_parallel": 21.42,
-    "image_agent": 21.09,
-    "document_agent": 0.62,
-    "contract_reasoner": 0.73,
+    "validation": 0.27,
+    "form_agent": 0.15,
+    "specialists_parallel": 20.14,
+    "image_agent": 19.83,
+    "document_agent": 0.87,
+    "contract_reasoner": 0.63,
     "consistency_auditor": 0.03,
     "fraud_aggregator": 0.02,
     "arbiter": 0.22,
-    "citation_validator": 0.03,
-    "letter_writer": 0.01,
-    "schema_check": 1.08
+    "citation_validator": 0.02,
+    "letter_writer": 0.0,
+    "schema_check": 1.05
   },
-  "total_ms": 24.19,
+  "total_ms": 22.66,
   "citation_errors": [
     []
   ],

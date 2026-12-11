@@ -19,14 +19,14 @@
       "target": "data/sample-claim/damage-left-side.svg",
       "state": "ok",
       "detail": "moderate (2.06%)",
-      "duration_ms": 21.784133001347072
+      "duration_ms": 19.837703002849594
     },
     {
       "agent": "document",
       "target": "data/sample-claim/repair-estimate.txt",
       "state": "ok",
       "detail": "fields: amount, date, zone",
-      "duration_ms": 0.7743220048723742
+      "duration_ms": 0.37557400355581194
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.29,
-    "form_agent": 0.15,
-    "specialists_parallel": 22.16,
-    "image_agent": 21.78,
-    "document_agent": 0.77,
-    "contract_reasoner": 0.68,
-    "consistency_auditor": 0.04,
+    "validation": 0.28,
+    "form_agent": 0.12,
+    "specialists_parallel": 20.15,
+    "image_agent": 19.84,
+    "document_agent": 0.38,
+    "contract_reasoner": 0.57,
+    "consistency_auditor": 0.03,
     "fraud_aggregator": 0.02,
-    "arbiter": 0.41,
-    "citation_validator": 0.09,
+    "arbiter": 0.36,
+    "citation_validator": 0.06,
     "letter_writer": 0.0,
-    "schema_check": 0.98
+    "schema_check": 0.96
   },
-  "total_ms": 24.99,
+  "total_ms": 22.69,
   "citation_errors": [
     [
       "unknown evidence id: ev-invented-proof",

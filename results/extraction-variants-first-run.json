@@ -1,0 +1,54 @@
+{
+  "pieces": 8,
+  "fields": {
+    "estimate_amount_eur": {
+      "ok": 5,
+      "n": 8,
+      "rate": 0.625
+    },
+    "estimate_date": {
+      "ok": 8,
+      "n": 8,
+      "rate": 1.0
+    },
+    "estimate_zone": {
+      "ok": 7,
+      "n": 8,
+      "rate": 0.875
+    },
+    "reference": {
+      "ok": 8,
+      "n": 8,
+      "rate": 1.0
+    }
+  },
+  "errors": [
+    {
+      "piece": "data/heldout/pieces/variants/v3-en.txt",
+      "field": "estimate_amount_eur",
+      "expected": 1250.0,
+      "got": 1.25
+    },
+    {
+      "piece": "data/heldout/pieces/variants/v5-net.txt",
+      "field": "estimate_amount_eur",
+      "expected": 980.0,
+      "got": null
+    },
+    {
+      "piece": "data/heldout/pieces/variants/v6-subtotal.txt",
+      "field": "estimate_amount_eur",
+      "expected": 1200.0,
+      "got": 1000.0
+    },
+    {
+      "piece": "data/heldout/pieces/variants/v7-pieces.txt",
+      "field": "estimate_zone",
+      "expected": "front",
+      "got": null
+    }
+  ],
+  "recorded_at": "2026-12-11T21:00:32+00:00",
+  "code_commit": "6b9aff9",
+  "note": "First run of the document agent on the format variants, before any fix. Never rewritten."
+}

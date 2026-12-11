@@ -124,7 +124,7 @@
     {
       "evidence_id": "ev-pdf-estimate-side-door-amount",
       "source_type": "pdf",
-      "source_ref": "pieces/estimate-side-door.txt#Montant total",
+      "source_ref": "pieces/estimate-side-door.txt#Montant total TTC",
       "claim": "Le devis DEV-H08 indique un montant total de 1650 EUR.",
       "confidence": 0.97,
       "attributes": {

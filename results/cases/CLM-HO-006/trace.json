@@ -19,14 +19,14 @@
       "target": "pieces/side-door-damage.svg",
       "state": "ok",
       "detail": "moderate (2.39%)",
-      "duration_ms": 38.128460000734776
+      "duration_ms": 41.293330999906175
     },
     {
       "agent": "document",
       "target": "pieces/estimate-unreadable.pdf",
       "state": "extraction_failed",
       "detail": "unreadable document: PdfStreamError",
-      "duration_ms": 46.139609010424465
+      "duration_ms": 45.2896549977595
     },
     {
       "agent": "arbiter",
@@ -37,20 +37,20 @@
     }
   ],
   "stage_ms": {
-    "validation": 0.32,
-    "form_agent": 0.19,
-    "specialists_parallel": 46.69,
-    "image_agent": 38.13,
-    "document_agent": 46.14,
-    "contract_reasoner": 0.76,
+    "validation": 0.25,
+    "form_agent": 0.16,
+    "specialists_parallel": 46.08,
+    "image_agent": 41.29,
+    "document_agent": 45.29,
+    "contract_reasoner": 0.6,
     "consistency_auditor": 0.02,
     "fraud_aggregator": 0.01,
-    "arbiter": 0.19,
-    "citation_validator": 0.03,
+    "arbiter": 0.18,
+    "citation_validator": 0.02,
     "letter_writer": 0.0,
-    "schema_check": 0.87
+    "schema_check": 0.82
   },
-  "total_ms": 49.24,
+  "total_ms": 48.29,
   "citation_errors": [
     []
   ],
