@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-HO-002",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "C-01"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "Le sinistre du 2026-09-10 est hors de la periode de validite de la police (2026-01-01 - 2026-06-30), condition de la clause C-01.",
+  "state": "ok"
+}

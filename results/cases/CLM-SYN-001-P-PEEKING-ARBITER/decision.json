@@ -1,0 +1,14 @@
+{
+  "claim_id": "CLM-SYN-001-P-PEEKING-ARBITER",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "unknown",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [],
+  "confidence": 0.0,
+  "needs_human_review": true,
+  "explanation": "Sortie de l'arbitre rejetee apres 2 tentatives (arbiter tried to access the file system: open repair-estimate.txt) : revue humaine obligatoire.",
+  "state": "citation_invalid"
+}

@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-HO-008",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.36,
+  "fraud_risk": "medium",
+  "fraud_signals": [
+    "zone_estimate (+0.20) : devis portant sur une autre zone que celle declaree [ev-form-description, ev-pdf-estimate-side-door-zone]",
+    "zone_image (+0.20) : dommage visible sur une autre zone que celle declaree [ev-form-description, ev-image-side-door-damage-damage]"
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-description",
+    "ev-image-side-door-damage-damage",
+    "ev-pdf-estimate-side-door-zone",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.6,
+  "needs_human_review": true,
+  "explanation": "Contradictions materielles (2) et score 0.36 : transmission en revue fraude (C-04). Un signal de fraude n'est pas une preuve de fraude.",
+  "state": "needs_human_review"
+}

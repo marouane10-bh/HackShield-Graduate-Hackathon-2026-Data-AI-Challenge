@@ -1,0 +1,44 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-HO-003",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "form",
+      "target": "CLM-HO-003",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "arbiter",
+      "target": "CLM-HO-003",
+      "state": "needs_human_review",
+      "detail": "1 attempt(s)",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {
+    "validation": 0.04,
+    "form_agent": 0.2,
+    "specialists_parallel": 0.26,
+    "image_agent": 0,
+    "document_agent": 0,
+    "contract_reasoner": 0.57,
+    "consistency_auditor": 0.03,
+    "fraud_aggregator": 0.02,
+    "arbiter": 0.15,
+    "citation_validator": 0.02,
+    "letter_writer": 0.0,
+    "schema_check": 0.76
+  },
+  "total_ms": 2.2,
+  "citation_errors": [
+    []
+  ],
+  "schema_errors": []
+}

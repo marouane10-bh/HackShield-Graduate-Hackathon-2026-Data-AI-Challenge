@@ -1,0 +1,10 @@
+VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire.
+Document genere automatiquement a partir de donnees synthetiques.
+
+Objet : votre dossier CLM-SYN-001-P-DATE-AFTER-ESTIMATE
+
+Madame, Monsieur,
+
+Votre dossier est en cours d'examen par un gestionnaire. Aucune decision n'a ete prise a ce stade.
+
+References internes : ev-form-incident-date, ev-pdf-repair-estimate-date, C-01, C-04

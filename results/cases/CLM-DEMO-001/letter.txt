@@ -1,0 +1,10 @@
+VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire.
+Document genere automatiquement a partir de donnees synthetiques.
+
+Objet : votre dossier CLM-DEMO-001
+
+Madame, Monsieur,
+
+Votre dossier est en cours d'examen par un gestionnaire. Aucune decision n'a ete prise a ce stade.
+
+References internes : ev-form-incident-type, ev-policy-period, ev-contract-coverage-finding, C-01

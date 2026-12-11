@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-HO-004",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "ev-contract-coverage-finding"
+  ],
+  "confidence": 0.95,
+  "needs_human_review": false,
+  "explanation": "La garantie requise (collision_damage) n'est pas souscrite (garanties : third_party_liability).",
+  "state": "ok"
+}

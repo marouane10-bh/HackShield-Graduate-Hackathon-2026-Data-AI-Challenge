@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.714,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "timing (+0.45) : devis anterieur a la date du sinistre [ev-pdf-repair-estimate-date, ev-form-incident-date]",
+    "amount_major (+0.35) : ecart important entre montant declare et devis [ev-form-declared-amount, ev-pdf-repair-estimate-amount]",
+    "zone_estimate (+0.20) : devis portant sur une autre zone que celle declaree [ev-form-description, ev-pdf-repair-estimate-zone]"
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "ev-contract-coverage-finding",
+    "C-02"
+  ],
+  "confidence": 0.95,
+  "needs_human_review": false,
+  "explanation": "L'evenement 'mechanical_failure' est exclu par la clause C-02. Des signaux de fraude sont releves pour audit, sans effet sur ce refus fonde sur le contrat.",
+  "state": "ok"
+}

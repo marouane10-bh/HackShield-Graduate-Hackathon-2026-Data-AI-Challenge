@@ -1,0 +1,14 @@
+VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire.
+Document genere automatiquement a partir de donnees synthetiques.
+
+Objet : votre dossier CLM-SYN-001-P-DATE-OUT-OF-PERIOD
+
+Madame, Monsieur,
+
+Apres examen, nous ne sommes pas en mesure de prendre en charge ce sinistre.
+
+Le sinistre du 2027-01-15 est hors de la periode de validite de la police (2026-01-01 - 2026-12-31), condition de la clause C-01.
+
+Vous pouvez contester cette position en nous adressant tout element complementaire.
+
+References internes : ev-form-incident-date, ev-policy-period, C-01

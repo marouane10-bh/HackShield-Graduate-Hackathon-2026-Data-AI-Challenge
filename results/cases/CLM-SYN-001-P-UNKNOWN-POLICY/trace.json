@@ -1,0 +1,58 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-SYN-001-P-UNKNOWN-POLICY",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "form",
+      "target": "CLM-SYN-001-P-UNKNOWN-POLICY",
+      "state": "invalid_input",
+      "detail": "policy POL-DOES-NOT-EXIST not found",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "image",
+      "target": "data/sample-claim/damage-left-side.svg",
+      "state": "ok",
+      "detail": "moderate (2.06%)",
+      "duration_ms": 20.593326989910565
+    },
+    {
+      "agent": "document",
+      "target": "data/sample-claim/repair-estimate.txt",
+      "state": "ok",
+      "detail": "fields: amount, date, zone",
+      "duration_ms": 0.31696299265604466
+    },
+    {
+      "agent": "arbiter",
+      "target": "CLM-SYN-001-P-UNKNOWN-POLICY",
+      "state": "needs_human_review",
+      "detail": "1 attempt(s)",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {
+    "validation": 0.27,
+    "form_agent": 0.13,
+    "specialists_parallel": 20.96,
+    "image_agent": 20.59,
+    "document_agent": 0.32,
+    "contract_reasoner": 0.77,
+    "consistency_auditor": 0.03,
+    "fraud_aggregator": 0.01,
+    "arbiter": 0.18,
+    "citation_validator": 0.01,
+    "letter_writer": 0.0,
+    "schema_check": 0.9
+  },
+  "total_ms": 23.42,
+  "citation_errors": [
+    []
+  ],
+  "schema_errors": []
+}

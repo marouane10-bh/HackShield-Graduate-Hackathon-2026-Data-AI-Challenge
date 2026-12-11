@@ -1,0 +1,28 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.742,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "timing (+0.45) : devis anterieur a la date du sinistre [ev-pdf-repair-estimate-date, ev-form-incident-date]",
+    "amount_extreme (+0.15) : montant declare superieur au double du devis [ev-form-declared-amount, ev-pdf-repair-estimate-amount]",
+    "amount_major (+0.35) : ecart important entre montant declare et devis [ev-form-declared-amount, ev-pdf-repair-estimate-amount]",
+    "severity (+0.15) : gravite declaree superieure a la gravite visible [ev-form-description, ev-image-damage-left-side-damage]"
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-declared-amount",
+    "ev-form-description",
+    "ev-form-incident-date",
+    "ev-image-damage-left-side-damage",
+    "ev-pdf-repair-estimate-amount",
+    "ev-pdf-repair-estimate-date",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.6,
+  "needs_human_review": true,
+  "explanation": "Contradictions materielles (3) et score 0.74 : transmission en revue fraude (C-04). Un signal de fraude n'est pas une preuve de fraude.",
+  "state": "needs_human_review"
+}

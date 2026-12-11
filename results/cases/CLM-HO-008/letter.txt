@@ -1,0 +1,10 @@
+VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire.
+Document genere automatiquement a partir de donnees synthetiques.
+
+Objet : votre dossier CLM-HO-008
+
+Madame, Monsieur,
+
+Votre dossier est en cours d'examen par un gestionnaire. Aucune decision n'a ete prise a ce stade.
+
+References internes : ev-form-description, ev-image-side-door-damage-damage, ev-pdf-estimate-side-door-zone, C-01, C-04

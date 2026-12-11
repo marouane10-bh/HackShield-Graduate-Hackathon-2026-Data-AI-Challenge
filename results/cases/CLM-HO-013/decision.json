@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-HO-013",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.1,
+  "fraud_risk": "low",
+  "fraud_signals": [
+    "early_claim (+0.10) : sinistre dans les 30 jours suivant la prise d'effet [ev-form-incident-date, ev-policy-period]"
+  ],
+  "eligible_amount_eur": 500.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "ev-image-rear-damage-damage",
+    "ev-pdf-estimate-early-amount",
+    "ev-policy-deductible",
+    "ev-contract-coverage-finding",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": false,
+  "explanation": "Collision couverte (C-01). Montant eligible = devis 900 EUR - franchise 400 EUR = 500 EUR (C-05).",
+  "state": "ok"
+}

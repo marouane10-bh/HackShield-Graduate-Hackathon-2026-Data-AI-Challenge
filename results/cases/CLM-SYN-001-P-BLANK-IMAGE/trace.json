@@ -1,0 +1,58 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-SYN-001-P-BLANK-IMAGE",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "form",
+      "target": "CLM-SYN-001-P-BLANK-IMAGE",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "image",
+      "target": "<tmp>/blank.svg",
+      "state": "low_quality",
+      "detail": "almost uniform image (blank or overexposed)",
+      "duration_ms": 12.660255990340374
+    },
+    {
+      "agent": "document",
+      "target": "data/sample-claim/repair-estimate.txt",
+      "state": "ok",
+      "detail": "fields: amount, date, zone",
+      "duration_ms": 0.7330770022235811
+    },
+    {
+      "agent": "arbiter",
+      "target": "CLM-SYN-001-P-BLANK-IMAGE",
+      "state": "needs_human_review",
+      "detail": "1 attempt(s)",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {
+    "validation": 0.29,
+    "form_agent": 0.14,
+    "specialists_parallel": 13.01,
+    "image_agent": 12.66,
+    "document_agent": 0.73,
+    "contract_reasoner": 0.56,
+    "consistency_auditor": 0.03,
+    "fraud_aggregator": 0.01,
+    "arbiter": 0.18,
+    "citation_validator": 0.02,
+    "letter_writer": 0.0,
+    "schema_check": 0.96
+  },
+  "total_ms": 15.36,
+  "citation_errors": [
+    []
+  ],
+  "schema_errors": []
+}

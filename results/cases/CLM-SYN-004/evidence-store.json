@@ -1,0 +1,233 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-28.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/type",
+      "claim": "Le type d'evenement declare est 'mechanical_failure'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "mechanical_failure"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/description",
+      "claim": "Description declaree : \"Engine failure without a collision.\" (zone deduite : engine, gravite deduite : non precisee).",
+      "confidence": 0.8,
+      "attributes": {
+        "description": "Engine failure without a collision.",
+        "declared_zone": "engine",
+        "declared_severity": null
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/estimated_amount_eur",
+      "claim": "Le montant declare par l'assure est de 3100 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_amount_eur": 3100.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/attachments",
+      "claim": "Le dossier declare 0 image(s) et 1 document(s).",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_images": 0,
+        "declared_documents": 1
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "La police POL-SYN-AUTO-004 est en vigueur du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "Garanties souscrites : third_party_liability.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "third_party_liability"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "La franchise de la police est de 0 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 0.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-type",
+      "source_type": "pdf",
+      "source_ref": "../sample-claim/repair-estimate.txt",
+      "claim": "Le document repair-estimate.txt (DEV-001) est un devis de reparation.",
+      "confidence": 0.95,
+      "attributes": {
+        "doc_type": "repair_estimate",
+        "reference": "DEV-001"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "../sample-claim/repair-estimate.txt#Montant total",
+      "claim": "Le devis DEV-001 indique un montant total de 1850 EUR.",
+      "confidence": 0.97,
+      "attributes": {
+        "estimate_amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "../sample-claim/repair-estimate.txt#Date",
+      "claim": "Le devis DEV-001 est date du 2026-11-18.",
+      "confidence": 0.97,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "../sample-claim/repair-estimate.txt#Zone",
+      "claim": "Le devis DEV-001 porte sur : aile avant gauche et portiere avant gauche (zone : side).",
+      "confidence": 0.9,
+      "attributes": {
+        "estimate_zone_text": "aile avant gauche et portiere avant gauche",
+        "estimate_zone": "side"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-01",
+      "claim": "Clause C-01 (Collision damage) : Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "topics": [
+          "period"
+        ],
+        "retrieval_score": 4.194
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-03",
+      "claim": "Clause C-03 (Evidence requirement) : The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "topics": [
+          "evidence"
+        ],
+        "retrieval_score": 8.053
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-04",
+      "claim": "Clause C-04 (Fraud review) : Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "topics": [
+          "fraud"
+        ],
+        "retrieval_score": 6.11
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-05",
+      "claim": "Clause C-05 (Deductible) : When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "topics": [
+          "deductible"
+        ],
+        "retrieval_score": 9.083
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-02",
+      "claim": "Clause C-02 (Mechanical failure) : Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "topics": [
+          "event"
+        ],
+        "retrieval_score": 4.143
+      }
+    },
+    {
+      "evidence_id": "ev-contract-coverage-finding",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#reasoner",
+      "claim": "Evenement 'mechanical_failure' : exclu par la clause C-02 ; date dans la periode de validite.",
+      "confidence": 0.95,
+      "attributes": {
+        "coverage_basis": "excluded_event",
+        "period_ok": true,
+        "event_clause": "C-02",
+        "required_coverage": null
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.714,
+    "signals": [
+      "timing (+0.45) : devis anterieur a la date du sinistre [ev-pdf-repair-estimate-date, ev-form-incident-date]",
+      "amount_major (+0.35) : ecart important entre montant declare et devis [ev-form-declared-amount, ev-pdf-repair-estimate-amount]",
+      "zone_estimate (+0.20) : devis portant sur une autre zone que celle declaree [ev-form-description, ev-pdf-repair-estimate-zone]"
+    ]
+  },
+  "consistency": {
+    "status": "inconsistent",
+    "issues": [
+      "[timing] le devis (2026-11-18) est anterieur a la date declaree du sinistre (2026-11-28) (preuves : ev-pdf-repair-estimate-date, ev-form-incident-date)",
+      "[amount] montant declare 3100 EUR vs devis 1850 EUR (ecart 68%) (preuves : ev-form-declared-amount, ev-pdf-repair-estimate-amount)",
+      "[zone_estimate] zone declaree 'engine' differente de la zone du devis 'side' (preuves : ev-form-description, ev-pdf-repair-estimate-zone)"
+    ]
+  }
+}

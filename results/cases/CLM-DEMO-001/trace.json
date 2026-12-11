@@ -1,0 +1,72 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-DEMO-001",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "form",
+      "target": "CLM-DEMO-001",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "image",
+      "target": "damage-left-side.svg",
+      "state": "ok",
+      "detail": "moderate (2.06%)",
+      "duration_ms": 20.618843002012
+    },
+    {
+      "agent": "image",
+      "target": "damage-front-bumper.svg",
+      "state": "ok",
+      "detail": "none (0.00%)",
+      "duration_ms": 17.284964997088537
+    },
+    {
+      "agent": "image",
+      "target": "damage-rear-view.svg",
+      "state": "ok",
+      "detail": "none (0.05%)",
+      "duration_ms": 17.123942991020158
+    },
+    {
+      "agent": "document",
+      "target": "repair-estimate.txt",
+      "state": "ok",
+      "detail": "fields: amount, date, zone",
+      "duration_ms": 0.6380209961207584
+    },
+    {
+      "agent": "arbiter",
+      "target": "CLM-DEMO-001",
+      "state": "needs_human_review",
+      "detail": "1 attempt(s)",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {
+    "validation": 0.39,
+    "form_agent": 0.17,
+    "specialists_parallel": 55.45,
+    "image_agent": 55.03,
+    "document_agent": 0.64,
+    "contract_reasoner": 0.61,
+    "consistency_auditor": 0.03,
+    "fraud_aggregator": 0.01,
+    "arbiter": 0.21,
+    "citation_validator": 0.02,
+    "letter_writer": 0.0,
+    "schema_check": 1.04
+  },
+  "total_ms": 58.11,
+  "citation_errors": [
+    []
+  ],
+  "schema_errors": []
+}

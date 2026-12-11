@@ -1,0 +1,15 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-HO-011",
+      "state": "invalid_input",
+      "detail": "unsupported attachment type: pieces/photo-notes.docx",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {},
+  "total_ms": 0.25,
+  "citation_errors": [],
+  "schema_errors": []
+}

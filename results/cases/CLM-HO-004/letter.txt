@@ -1,0 +1,14 @@
+VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire.
+Document genere automatiquement a partir de donnees synthetiques.
+
+Objet : votre dossier CLM-HO-004
+
+Madame, Monsieur,
+
+Apres examen, nous ne sommes pas en mesure de prendre en charge ce sinistre.
+
+La garantie requise (collision_damage) n'est pas souscrite (garanties : third_party_liability).
+
+Vous pouvez contester cette position en nous adressant tout element complementaire.
+
+References internes : ev-form-incident-type, ev-policy-coverage, ev-contract-coverage-finding

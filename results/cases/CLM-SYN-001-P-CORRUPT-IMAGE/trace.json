@@ -1,0 +1,58 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-SYN-001-P-CORRUPT-IMAGE",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "form",
+      "target": "CLM-SYN-001-P-CORRUPT-IMAGE",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "image",
+      "target": "<tmp>/corrupt.svg",
+      "state": "low_quality",
+      "detail": "undecodable image: ParseError",
+      "duration_ms": 0.9308959997724742
+    },
+    {
+      "agent": "document",
+      "target": "data/sample-claim/repair-estimate.txt",
+      "state": "ok",
+      "detail": "fields: amount, date, zone",
+      "duration_ms": 0.6141899939393625
+    },
+    {
+      "agent": "arbiter",
+      "target": "CLM-SYN-001-P-CORRUPT-IMAGE",
+      "state": "needs_human_review",
+      "detail": "1 attempt(s)",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {
+    "validation": 0.25,
+    "form_agent": 0.13,
+    "specialists_parallel": 1.28,
+    "image_agent": 0.93,
+    "document_agent": 0.61,
+    "contract_reasoner": 0.65,
+    "consistency_auditor": 0.02,
+    "fraud_aggregator": 0.01,
+    "arbiter": 0.18,
+    "citation_validator": 0.03,
+    "letter_writer": 0.01,
+    "schema_check": 0.97
+  },
+  "total_ms": 3.66,
+  "citation_errors": [
+    []
+  ],
+  "schema_errors": []
+}

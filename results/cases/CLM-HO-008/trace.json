@@ -1,0 +1,58 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-HO-008",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "form",
+      "target": "CLM-HO-008",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "image",
+      "target": "pieces/side-door-damage.svg",
+      "state": "ok",
+      "detail": "moderate (2.39%)",
+      "duration_ms": 15.717661997769028
+    },
+    {
+      "agent": "document",
+      "target": "pieces/estimate-side-door.txt",
+      "state": "ok",
+      "detail": "fields: amount, date, zone",
+      "duration_ms": 0.4865460068685934
+    },
+    {
+      "agent": "arbiter",
+      "target": "CLM-HO-008",
+      "state": "needs_human_review",
+      "detail": "1 attempt(s)",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {
+    "validation": 0.24,
+    "form_agent": 0.15,
+    "specialists_parallel": 16.06,
+    "image_agent": 15.72,
+    "document_agent": 0.49,
+    "contract_reasoner": 0.76,
+    "consistency_auditor": 0.05,
+    "fraud_aggregator": 0.03,
+    "arbiter": 0.21,
+    "citation_validator": 0.03,
+    "letter_writer": 0.0,
+    "schema_check": 0.96
+  },
+  "total_ms": 18.65,
+  "citation_errors": [
+    []
+  ],
+  "schema_errors": []
+}

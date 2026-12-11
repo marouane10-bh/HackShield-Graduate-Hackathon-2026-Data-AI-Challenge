@@ -1,0 +1,58 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-SYN-001-P-DATE-AFTER-ESTIMATE",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "form",
+      "target": "CLM-SYN-001-P-DATE-AFTER-ESTIMATE",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "image",
+      "target": "data/sample-claim/damage-left-side.svg",
+      "state": "ok",
+      "detail": "moderate (2.06%)",
+      "duration_ms": 19.257548003224656
+    },
+    {
+      "agent": "document",
+      "target": "data/sample-claim/repair-estimate.txt",
+      "state": "ok",
+      "detail": "fields: amount, date, zone",
+      "duration_ms": 0.6901930028107017
+    },
+    {
+      "agent": "arbiter",
+      "target": "CLM-SYN-001-P-DATE-AFTER-ESTIMATE",
+      "state": "needs_human_review",
+      "detail": "1 attempt(s)",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {
+    "validation": 0.31,
+    "form_agent": 0.13,
+    "specialists_parallel": 19.7,
+    "image_agent": 19.26,
+    "document_agent": 0.69,
+    "contract_reasoner": 0.74,
+    "consistency_auditor": 0.05,
+    "fraud_aggregator": 0.03,
+    "arbiter": 0.21,
+    "citation_validator": 0.02,
+    "letter_writer": 0.0,
+    "schema_check": 1.18
+  },
+  "total_ms": 22.52,
+  "citation_errors": [
+    []
+  ],
+  "schema_errors": []
+}

@@ -1,0 +1,12 @@
+VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire.
+Document genere automatiquement a partir de donnees synthetiques.
+
+Objet : votre dossier CLM-HO-018
+
+Madame, Monsieur,
+
+Nous avons le plaisir de vous informer que votre sinistre est pris en charge. Le montant eligible s'eleve a 1800 EUR apres application de la franchise prevue a votre contrat.
+
+Collision couverte (C-01). Montant eligible = devis 2000 EUR - franchise 200 EUR = 1800 EUR (C-05).
+
+References internes : ev-form-incident-date, ev-policy-period, ev-image-side-scratch-small-damage, ev-pdf-estimate-side-small-amount, ev-policy-deductible, ev-contract-coverage-finding, C-01, C-05

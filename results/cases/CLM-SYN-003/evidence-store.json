@@ -1,0 +1,243 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-25.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-25"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/incident/type",
+      "claim": "Le type d'evenement declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/incident/description",
+      "claim": "Description declaree : \"Major damage reported after an alleged overnight incident.\" (zone deduite : non precisee, gravite deduite : severe).",
+      "confidence": 0.8,
+      "attributes": {
+        "description": "Major damage reported after an alleged overnight incident.",
+        "declared_zone": null,
+        "declared_severity": "severe"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/estimated_amount_eur",
+      "claim": "Le montant declare par l'assure est de 9800 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_amount_eur": 9800.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-003/attachments",
+      "claim": "Le dossier declare 1 image(s) et 1 document(s).",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_images": 1,
+        "declared_documents": 1
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La police POL-SYN-AUTO-003 est en vigueur du 2026-06-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-06-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "Garanties souscrites : collision_damage.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-003",
+      "claim": "La franchise de la police est de 750 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 750.0
+      }
+    },
+    {
+      "evidence_id": "ev-image-damage-left-side-damage",
+      "source_type": "image",
+      "source_ref": "../sample-claim/damage-left-side.svg",
+      "claim": "L'image damage-left-side.svg montre une zone endommagee (moderate, 2.1% de l'image) sur la vue side.",
+      "confidence": 0.9,
+      "attributes": {
+        "damage_detected": true,
+        "severity": "moderate",
+        "damage_ratio": 0.0206,
+        "view": "side",
+        "view_source": "filename",
+        "centroid_x": 0.451,
+        "bbox": [
+          230,
+          138,
+          312,
+          199
+        ],
+        "detector": "red-marker-v1"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-type",
+      "source_type": "pdf",
+      "source_ref": "../sample-claim/repair-estimate.txt",
+      "claim": "Le document repair-estimate.txt (DEV-001) est un devis de reparation.",
+      "confidence": 0.95,
+      "attributes": {
+        "doc_type": "repair_estimate",
+        "reference": "DEV-001"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "../sample-claim/repair-estimate.txt#Montant total",
+      "claim": "Le devis DEV-001 indique un montant total de 1850 EUR.",
+      "confidence": 0.97,
+      "attributes": {
+        "estimate_amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "../sample-claim/repair-estimate.txt#Date",
+      "claim": "Le devis DEV-001 est date du 2026-11-18.",
+      "confidence": 0.97,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "../sample-claim/repair-estimate.txt#Zone",
+      "claim": "Le devis DEV-001 porte sur : aile avant gauche et portiere avant gauche (zone : side).",
+      "confidence": 0.9,
+      "attributes": {
+        "estimate_zone_text": "aile avant gauche et portiere avant gauche",
+        "estimate_zone": "side"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-01",
+      "claim": "Clause C-01 (Collision damage) : Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "topics": [
+          "period",
+          "event"
+        ],
+        "retrieval_score": 4.194
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-03",
+      "claim": "Clause C-03 (Evidence requirement) : The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "topics": [
+          "evidence"
+        ],
+        "retrieval_score": 8.053
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-04",
+      "claim": "Clause C-04 (Fraud review) : Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "topics": [
+          "fraud"
+        ],
+        "retrieval_score": 6.11
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-05",
+      "claim": "Clause C-05 (Deductible) : When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "topics": [
+          "deductible"
+        ],
+        "retrieval_score": 9.083
+      }
+    },
+    {
+      "evidence_id": "ev-contract-coverage-finding",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#reasoner",
+      "claim": "Evenement 'collision' : garanti par la clause C-01 et la garantie collision_damage de la police ; date dans la periode de validite.",
+      "confidence": 0.95,
+      "attributes": {
+        "coverage_basis": "covered_event",
+        "period_ok": true,
+        "event_clause": "C-01",
+        "required_coverage": "collision_damage"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.742,
+    "signals": [
+      "timing (+0.45) : devis anterieur a la date du sinistre [ev-pdf-repair-estimate-date, ev-form-incident-date]",
+      "amount_extreme (+0.15) : montant declare superieur au double du devis [ev-form-declared-amount, ev-pdf-repair-estimate-amount]",
+      "amount_major (+0.35) : ecart important entre montant declare et devis [ev-form-declared-amount, ev-pdf-repair-estimate-amount]",
+      "severity (+0.15) : gravite declaree superieure a la gravite visible [ev-form-description, ev-image-damage-left-side-damage]"
+    ]
+  },
+  "consistency": {
+    "status": "inconsistent",
+    "issues": [
+      "[timing] le devis (2026-11-18) est anterieur a la date declaree du sinistre (2026-11-25) (preuves : ev-pdf-repair-estimate-date, ev-form-incident-date)",
+      "[amount] montant declare 9800 EUR vs devis 1850 EUR (ecart 430%) (preuves : ev-form-declared-amount, ev-pdf-repair-estimate-amount)",
+      "[severity] gravite declaree 'severe' superieure a la gravite visible 'moderate' (preuves : ev-form-description, ev-image-damage-left-side-damage)"
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "claim_id": "CLM-SYN-001-P-UNKNOWN-POLICY",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "perturbation:unknown_policy#CLM-SYN-001-P-UNKNOWN-POLICY/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "perturbation:unknown_policy#CLM-SYN-001-P-UNKNOWN-POLICY/incident/type",
+      "claim": "Le type d'evenement declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "perturbation:unknown_policy#CLM-SYN-001-P-UNKNOWN-POLICY/incident/description",
+      "claim": "Description declaree : \"Lateral impact while parking.\" (zone deduite : side, gravite deduite : non precisee).",
+      "confidence": 0.8,
+      "attributes": {
+        "description": "Lateral impact while parking.",
+        "declared_zone": "side",
+        "declared_severity": null
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "perturbation:unknown_policy#CLM-SYN-001-P-UNKNOWN-POLICY/estimated_amount_eur",
+      "claim": "Le montant declare par l'assure est de 1850 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "perturbation:unknown_policy#CLM-SYN-001-P-UNKNOWN-POLICY/attachments",
+      "claim": "Le dossier declare 1 image(s) et 1 document(s).",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_images": 1,
+        "declared_documents": 1
+      }
+    },
+    {
+      "evidence_id": "ev-image-damage-left-side-damage",
+      "source_type": "image",
+      "source_ref": "data/sample-claim/damage-left-side.svg",
+      "claim": "L'image damage-left-side.svg montre une zone endommagee (moderate, 2.1% de l'image) sur la vue side.",
+      "confidence": 0.9,
+      "attributes": {
+        "damage_detected": true,
+        "severity": "moderate",
+        "damage_ratio": 0.0206,
+        "view": "side",
+        "view_source": "filename",
+        "centroid_x": 0.451,
+        "bbox": [
+          230,
+          138,
+          312,
+          199
+        ],
+        "detector": "red-marker-v1"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-type",
+      "source_type": "pdf",
+      "source_ref": "data/sample-claim/repair-estimate.txt",
+      "claim": "Le document repair-estimate.txt (DEV-001) est un devis de reparation.",
+      "confidence": 0.95,
+      "attributes": {
+        "doc_type": "repair_estimate",
+        "reference": "DEV-001"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "data/sample-claim/repair-estimate.txt#Montant total",
+      "claim": "Le devis DEV-001 indique un montant total de 1850 EUR.",
+      "confidence": 0.97,
+      "attributes": {
+        "estimate_amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "data/sample-claim/repair-estimate.txt#Date",
+      "claim": "Le devis DEV-001 est date du 2026-11-18.",
+      "confidence": 0.97,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-repair-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "data/sample-claim/repair-estimate.txt#Zone",
+      "claim": "Le devis DEV-001 porte sur : aile avant gauche et portiere avant gauche (zone : side).",
+      "confidence": 0.9,
+      "attributes": {
+        "estimate_zone_text": "aile avant gauche et portiere avant gauche",
+        "estimate_zone": "side"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-01",
+      "claim": "Clause C-01 (Collision damage) : Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "topics": [
+          "period",
+          "event"
+        ],
+        "retrieval_score": 4.194
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-03",
+      "claim": "Clause C-03 (Evidence requirement) : The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "topics": [
+          "evidence"
+        ],
+        "retrieval_score": 8.053
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-04",
+      "claim": "Clause C-04 (Fraud review) : Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "topics": [
+          "fraud"
+        ],
+        "retrieval_score": 6.11
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-05",
+      "claim": "Clause C-05 (Deductible) : When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "topics": [
+          "deductible"
+        ],
+        "retrieval_score": 9.083
+      }
+    },
+    {
+      "evidence_id": "ev-contract-coverage-finding",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#reasoner",
+      "claim": "Evenement 'collision' : aucune clause ni garantie identifiee ; periode de validite non verifiable.",
+      "confidence": 0.4,
+      "attributes": {
+        "coverage_basis": "unknown",
+        "period_ok": null,
+        "event_clause": "C-01",
+        "required_coverage": "collision_damage"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}

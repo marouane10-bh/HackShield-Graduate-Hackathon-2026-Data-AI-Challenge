@@ -1,0 +1,51 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-SYN-004",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "form",
+      "target": "CLM-SYN-004",
+      "state": "ok",
+      "detail": "",
+      "duration_ms": 0.0
+    },
+    {
+      "agent": "document",
+      "target": "../sample-claim/repair-estimate.txt",
+      "state": "ok",
+      "detail": "fields: amount, date, zone",
+      "duration_ms": 0.3116229927400127
+    },
+    {
+      "agent": "arbiter",
+      "target": "CLM-SYN-004",
+      "state": "ok",
+      "detail": "1 attempt(s)",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {
+    "validation": 0.18,
+    "form_agent": 0.19,
+    "specialists_parallel": 0.68,
+    "image_agent": 0,
+    "document_agent": 0.31,
+    "contract_reasoner": 0.92,
+    "consistency_auditor": 0.05,
+    "fraud_aggregator": 0.03,
+    "arbiter": 0.33,
+    "citation_validator": 0.05,
+    "letter_writer": 0.0,
+    "schema_check": 1.82
+  },
+  "total_ms": 4.46,
+  "citation_errors": [
+    []
+  ],
+  "schema_errors": []
+}

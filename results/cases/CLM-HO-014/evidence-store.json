@@ -1,0 +1,184 @@
+{
+  "claim_id": "CLM-HO-014",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-HO-014/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-10-01.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-10-01"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-HO-014/incident/type",
+      "claim": "Le type d'evenement declare est 'mechanical_failure'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "mechanical_failure"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-HO-014/incident/description",
+      "claim": "Description declaree : \"Gearbox failure on the motorway.\" (zone deduite : engine, gravite deduite : non precisee).",
+      "confidence": 0.8,
+      "attributes": {
+        "description": "Gearbox failure on the motorway.",
+        "declared_zone": "engine",
+        "declared_severity": null
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-HO-014/estimated_amount_eur",
+      "claim": "Le montant declare par l'assure est de 2500 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_amount_eur": 2500.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-HO-014/attachments",
+      "claim": "Le dossier declare 0 image(s) et 0 document(s).",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_images": 0,
+        "declared_documents": 0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-H-A",
+      "claim": "La police POL-H-A est en vigueur du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-H-A",
+      "claim": "Garanties souscrites : collision_damage, theft.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-H-A",
+      "claim": "La franchise de la police est de 200 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 200.0
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-01",
+      "claim": "Clause C-01 (Collision damage) : Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "topics": [
+          "period"
+        ],
+        "retrieval_score": 4.194
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-03",
+      "claim": "Clause C-03 (Evidence requirement) : The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "topics": [
+          "evidence"
+        ],
+        "retrieval_score": 8.053
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-04",
+      "claim": "Clause C-04 (Fraud review) : Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "topics": [
+          "fraud"
+        ],
+        "retrieval_score": 6.11
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-05",
+      "claim": "Clause C-05 (Deductible) : When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "topics": [
+          "deductible"
+        ],
+        "retrieval_score": 9.083
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-02",
+      "claim": "Clause C-02 (Mechanical failure) : Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "topics": [
+          "event"
+        ],
+        "retrieval_score": 4.143
+      }
+    },
+    {
+      "evidence_id": "ev-contract-coverage-finding",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#reasoner",
+      "claim": "Evenement 'mechanical_failure' : exclu par la clause C-02 ; date dans la periode de validite.",
+      "confidence": 0.95,
+      "attributes": {
+        "coverage_basis": "excluded_event",
+        "period_ok": true,
+        "event_clause": "C-02",
+        "required_coverage": null
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}

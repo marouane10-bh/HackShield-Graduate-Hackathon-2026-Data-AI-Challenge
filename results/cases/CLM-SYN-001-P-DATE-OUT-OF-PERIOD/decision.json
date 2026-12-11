@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-SYN-001-P-DATE-OUT-OF-PERIOD",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.45,
+  "fraud_risk": "medium",
+  "fraud_signals": [
+    "timing (+0.45) : devis anterieur a la date du sinistre [ev-pdf-repair-estimate-date, ev-form-incident-date]"
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "C-01"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "Le sinistre du 2027-01-15 est hors de la periode de validite de la police (2026-01-01 - 2026-12-31), condition de la clause C-01.",
+  "state": "ok"
+}

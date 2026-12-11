@@ -1,0 +1,15 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-SYN-001-P-UNSUPPORTED-TYPE",
+      "state": "invalid_input",
+      "detail": "unsupported attachment type: <tmp>/dashcam.exe",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {},
+  "total_ms": 0.46,
+  "citation_errors": [],
+  "schema_errors": []
+}

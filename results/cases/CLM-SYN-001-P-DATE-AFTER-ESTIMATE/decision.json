@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-SYN-001-P-DATE-AFTER-ESTIMATE",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.45,
+  "fraud_risk": "medium",
+  "fraud_signals": [
+    "timing (+0.45) : devis anterieur a la date du sinistre [ev-pdf-repair-estimate-date, ev-form-incident-date]"
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-pdf-repair-estimate-date",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.6,
+  "needs_human_review": true,
+  "explanation": "Contradictions materielles (1) et score 0.45 : transmission en revue fraude (C-04). Un signal de fraude n'est pas une preuve de fraude.",
+  "state": "needs_human_review"
+}

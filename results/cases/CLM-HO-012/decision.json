@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-HO-012",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 840.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "ev-image-front-damage-damage",
+    "ev-pdf-estimate-front-amount",
+    "ev-policy-deductible",
+    "ev-contract-coverage-finding",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": false,
+  "explanation": "Collision couverte (C-01). Montant eligible = devis 1340 EUR - franchise 500 EUR = 840 EUR (C-05).",
+  "state": "ok"
+}

@@ -1,0 +1,15 @@
+{
+  "agent_runs": [
+    {
+      "agent": "validation",
+      "target": "CLM-HO-010",
+      "state": "invalid_input",
+      "detail": "missing field 'date'",
+      "duration_ms": 0.0
+    }
+  ],
+  "stage_ms": {},
+  "total_ms": 0.2,
+  "citation_errors": [],
+  "schema_errors": []
+}

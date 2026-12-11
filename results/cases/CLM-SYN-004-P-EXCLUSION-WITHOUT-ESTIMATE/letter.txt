@@ -1,0 +1,14 @@
+VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire.
+Document genere automatiquement a partir de donnees synthetiques.
+
+Objet : votre dossier CLM-SYN-004-P-EXCLUSION-WITHOUT-ESTIMATE
+
+Madame, Monsieur,
+
+Apres examen, nous ne sommes pas en mesure de prendre en charge ce sinistre.
+
+L'evenement 'mechanical_failure' est exclu par la clause C-02.
+
+Vous pouvez contester cette position en nous adressant tout element complementaire.
+
+References internes : ev-form-incident-type, ev-policy-coverage, ev-contract-coverage-finding, C-02

@@ -1,0 +1,19 @@
+{
+  "claim_id": "CLM-SYN-004-P-EXCLUSION-WITHOUT-ESTIMATE",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-coverage",
+    "ev-contract-coverage-finding",
+    "C-02"
+  ],
+  "confidence": 0.95,
+  "needs_human_review": false,
+  "explanation": "L'evenement 'mechanical_failure' est exclu par la clause C-02.",
+  "state": "ok"
+}
