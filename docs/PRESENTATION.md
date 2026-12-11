@@ -1,7 +1,9 @@
 # Déroulé de la présentation (7 minutes)
 
-Support : [presentation_predestinato.pdf](presentation_predestinato.pdf), généré par
-`python scripts/build_slides.py`. Démonstration en direct : `bash scripts/demo.sh`, qui suit le
+Support principal : [presentation_predestinato.pptx](presentation_predestinato.pptx), 12 diapositives avec notes
+d'orateur minutées, générées par `scripts/pptx/build_pptx.js` à partir de `results/`. Une version PDF plus
+sobre est aussi disponible : [presentation_predestinato.pdf](presentation_predestinato.pdf), générée par `python scripts/build_slides.py`.
+Le tableau ci-dessous suit la version PDF ; les notes de la version PowerPoint suivent le même minutage. Démonstration en direct : `bash scripts/demo.sh`, qui suit le
 « Format de démonstration » de [SUBMISSION.md](../SUBMISSION.md).
 
 Avant de commencer : lancer `python -m vericlaim evaluate` pour que les chiffres affichés soient ceux de la

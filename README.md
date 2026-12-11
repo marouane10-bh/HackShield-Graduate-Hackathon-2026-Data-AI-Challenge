@@ -55,6 +55,8 @@ python -m pytest
 # Rapport final PDF et présentation, régénérés depuis results/metrics.json (nécessite pdflatex)
 python scripts/build_report.py
 python scripts/build_slides.py
+# Présentation PowerPoint (nécessite Node.js >= 18)
+(cd scripts/pptx && npm install && node build_pptx.js)
 
 # Démonstration de soutenance, suivant le format de SUBMISSION.md
 bash scripts/demo.sh
@@ -158,7 +160,7 @@ La **décision** reste correcte : `not_covered`, routage automatique, clause C-0
 | Tests | `tests/`, lancés par `python -m pytest` |
 | Résultats des cas synthétiques | `results/evaluation.md`, `results/metrics.json`, `results/cases/`, `results/example-decision.json` |
 | Rapport final | [docs/rapport_final_predestinato.pdf](docs/rapport_final_predestinato.pdf) |
-| Présentation | [docs/presentation_predestinato.pdf](docs/presentation_predestinato.pdf) et [docs/PRESENTATION.md](docs/PRESENTATION.md) (déroulé minuté) |
+| Présentation | [docs/presentation_predestinato.pptx](docs/presentation_predestinato.pptx) (12 diapositives, graphiques natifs, notes d'orateur), version PDF Beamer [docs/presentation_predestinato.pdf](docs/presentation_predestinato.pdf), déroulé minuté [docs/PRESENTATION.md](docs/PRESENTATION.md) |
 | Checklist officielle | [SUBMISSION.md](SUBMISSION.md) |
 
 ## Réponses aux questions de soutenance
