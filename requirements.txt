@@ -1,0 +1,9 @@
+# VeriClaim prototype - Python 3.10+ (tested with 3.12.3). CPU only, no API key.
+pydantic==2.14.4
+jsonschema==4.26.0
+CairoSVG==2.9.1   # needs the system cairo library (libcairo2 on Debian/Ubuntu)
+pillow==11.3.0
+numpy==2.5.5
+rank-bm25==0.2.2
+pypdf==5.9.0
+pytest==8.4.2
