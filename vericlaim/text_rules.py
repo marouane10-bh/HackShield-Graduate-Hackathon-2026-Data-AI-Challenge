@@ -17,8 +17,8 @@ def fold(text: str) -> str:
 
 # vehicle area -> keywords. Order matters only for readability.
 ZONE_KEYWORDS: dict[str, tuple[str, ...]] = {
-    "side": ("lateral", "side", "portiere", "door", "aile", "fender", "left", "right",
-             "gauche", "droit", "parking"),
+    # "left/right/gauche/droit" only locate a part ("phare avant droit"), they are not side panels
+    "side": ("lateral", "side", "portiere", "door", "aile", "fender", "parking"),
     "front": ("front", "avant", "pare-chocs avant", "bumper", "capot", "hood"),
     "rear": ("rear", "arriere", "coffre", "trunk", "back"),
     "engine": ("engine", "moteur", "mechanical", "mecanique", "boite", "gearbox"),

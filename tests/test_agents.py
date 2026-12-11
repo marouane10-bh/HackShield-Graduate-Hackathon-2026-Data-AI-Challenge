@@ -36,7 +36,8 @@ def test_corrupted_image_is_low_quality(tmp_path, content):
         load_rgb(p)
 
 
-@pytest.mark.parametrize("raw, value", [("1850", 1850), ("1 850,50", 1850.5), ("2.340,00", 2340), ("980.5", 980.5)])
+@pytest.mark.parametrize("raw, value", [("1850", 1850), ("1 850,50", 1850.5), ("2.340,00", 2340), ("980.5", 980.5),
+                                        ("1,250.00", 1250), ("1.850", 1850), ("2,340", 2340), ("1,25", 1.25)])
 def test_amount_formats(raw, value):
     assert document_agent._amount(raw) == value
 
@@ -61,3 +62,15 @@ def test_contract_retrieval(index):
     assert index.retrieve("mechanical failure damage", k=1)[0][0].clause_id == "C-02"
     assert index.retrieve("deductible subtracted", k=1)[0][0].clause_id == "C-05"
     assert index.retrieve("theft damage") == []
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Sous-total HT: 1000 EUR\nTVA 20%: 200 EUR\nTotal TTC: 1200 EUR", "1200"),
+    ("Net a payer: 980 EUR", "980"),
+    ("Franchise: 300 EUR\nMontant total TTC: 1850 EUR", "1850"),
+    ("Total: 700 EUR\nTotal TTC: 840 EUR", "840"),
+    ("Sous-total HT: 1000 EUR", None),
+])
+def test_amount_to_pay_is_selected(text, expected):
+    found = document_agent.find_amount(text)
+    assert (found[1].strip() if found else None) == expected

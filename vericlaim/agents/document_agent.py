@@ -15,10 +15,17 @@ from ..models import AgentRun, Claim, ErrorState, Evidence, EvidenceStore
 from ..text_rules import fold, main_zone, slug
 from .failures import record
 
-AMOUNT_RE = re.compile(r"(?:montant total|total amount|total)[^:\n]*:\s*([\d][\d\s.,]*)\s*(?:eur|€)", re.I)
+# One amount per line: "<label> ... : <number> EUR". The label decides the priority, so a
+# sub-total or a VAT line is never taken for the amount to pay.
+AMOUNT_LINE_RE = re.compile(r"^(?P<label>[^:\n]*?)\s*:\s*(?P<num>\d[\d \u00a0.,]*?)\s*(?:eur|€)\b", re.I | re.M)
+AMOUNT_PRIORITY = (
+    (3, re.compile(r"net a payer|amount due|montant total|total ttc|total amount|grand total")),
+    (1, re.compile(r"\btotal\b")),
+)
+AMOUNT_EXCLUDE = re.compile(r"sous-total|subtotal|sub-total|\bht\b|\btva\b|\bvat\b|franchise|deductible")
 DATE_RE = re.compile(r"(?:date du devis|estimate date|date)\s*:\s*(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})", re.I)
 REF_RE = re.compile(r"(?:reference|ref\.?)\s*:\s*(\S+)", re.I)
-ZONE_RE = re.compile(r"(?:zone|area)\s*:\s*(.+)", re.I)
+ZONE_RE = re.compile(r"(?:zone|area|pieces|parts)\s*:\s*(.+)", re.I)
 ESTIMATE_MARKERS = ("devis", "estimate", "quote")
 
 
@@ -35,12 +42,37 @@ def read_text(path: Path) -> str:
 
 
 def _amount(s: str) -> float:
-    s = s.strip().replace(" ", "").replace(" ", "")
+    """Parse 1850 / 1 850,00 / 2.340,50 / 1,250.00 / 980.5.
+
+    With both separators, the rightmost one is the decimal mark. With one
+    separator, it is a thousands mark only when followed by exactly three digits
+    in every group (1,250 or 1.250.000) and otherwise a decimal mark.
+    """
+    s = s.strip().replace(" ", "").replace("\u00a0", "")
     if "," in s and "." in s:
-        s = s.replace(".", "").replace(",", ".")
-    else:
-        s = s.replace(",", ".")
+        dec = "," if s.rfind(",") > s.rfind(".") else "."
+        thousands = "." if dec == "," else ","
+        s = s.replace(thousands, "").replace(dec, ".")
+    elif "," in s or "." in s:
+        sep = "," if "," in s else "."
+        if re.fullmatch(rf"\d{{1,3}}(\{sep}\d{{3}})+", s):
+            s = s.replace(sep, "")
+        else:
+            s = s.replace(sep, ".")
     return float(s)
+
+
+def find_amount(text: str) -> tuple[str, str] | None:
+    """Return (label, number) of the amount to pay, or None."""
+    best: tuple[int, int, str, str] | None = None
+    for pos, m in enumerate(AMOUNT_LINE_RE.finditer(text)):
+        label = fold(m.group("label"))
+        if AMOUNT_EXCLUDE.search(label):
+            continue
+        prio = next((p for p, rx in AMOUNT_PRIORITY if rx.search(label)), 0)
+        if prio and (best is None or (prio, pos) > best[:2]):
+            best = (prio, pos, m.group("label").strip(), m.group("num"))
+    return None if best is None else (best[2], best[3])
 
 
 def _date(s: str) -> str:
@@ -78,7 +110,7 @@ def run(claim: Claim, store: EvidenceStore) -> list[AgentRun]:
         stem = slug(path.stem)
         folded = fold(text)
         is_estimate = any(m in folded for m in ESTIMATE_MARKERS)
-        amount_m, date_m = AMOUNT_RE.search(text), DATE_RE.search(text)
+        amount_m, date_m = find_amount(text), DATE_RE.search(text)
         ref_m, zone_m = REF_RE.search(text), ZONE_RE.search(text)
         missing = [n for n, m in (("amount", amount_m), ("date", date_m), ("zone", zone_m)) if not m]
         doc_ref = ref_m.group(1) if ref_m else path.name
@@ -90,14 +122,14 @@ def run(claim: Claim, store: EvidenceStore) -> list[AgentRun]:
             attributes={"doc_type": "repair_estimate" if is_estimate else "unknown", "reference": doc_ref}))
         if amount_m:
             try:
-                amount = _amount(amount_m.group(1))
+                amount = _amount(amount_m[1])
             except ValueError:
                 amount_m, amount = None, None
                 missing.append("amount")
         if amount_m:
             store.add(Evidence(
                 evidence_id=f"ev-pdf-{stem}-amount", source_type="pdf",
-                source_ref=f"{att.declared_ref}#Montant total",
+                source_ref=f"{att.declared_ref}#{amount_m[0]}",
                 claim=f"Le devis {doc_ref} indique un montant total de {amount:g} EUR.",
                 confidence=0.97, attributes={"estimate_amount_eur": amount}))
         if date_m:

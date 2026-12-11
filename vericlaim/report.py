@@ -50,6 +50,26 @@ def write_markdown(rep: dict, path: Path) -> str:
     L.append("| Dossier | Score | Route attendue |\n|---|---:|---|")
     for e in rep["fraud_score_distribution"]:
         L.append(f"| {e['claim_id']} | {e['score']:.3f} | {e['expected_route']} |")
+    first = rep.get("extraction_variants_first_run")
+    for key, title, note in (
+            ("extraction", "pieces du kit et du held-out",
+             "Ces devis suivent tous le meme gabarit : ce score ne dit rien de documents reels heterogenes."),
+            ("extraction_variants", "devis aux formats varies (apres correction)",
+             "Ces 8 variantes ont servi a corriger l'extracteur : elles ne sont plus un test independant.")):
+        ex = rep[key]
+        L.append(f"\n## Extraction des champs : {title} ({ex['pieces']} pieces, exact match)\n")
+        L.append("| Champ | Exact | Total | Taux |\n|---|---:|---:|---:|")
+        for k, v in ex["fields"].items():
+            L.append(f"| {k} | {v['ok']} | {v['n']} | {v['rate']:.0%} |")
+        if ex["errors"]:
+            L.append("\nErreurs : " + "; ".join(f"{e['piece']} {e['field']} attendu {e['expected']} obtenu {e['got']}"
+                                                for e in ex["errors"]))
+        L.append(f"\n{note}")
+        if key == "extraction_variants" and first:
+            L.append(f"\nPremiere execution, avant correction (commit {first['code_commit']}, {first['recorded_at']}) : "
+                     + ", ".join(f"{k} {v['ok']}/{v['n']}" for k, v in first["fields"].items()) + ".")
+            for e in first["errors"]:
+                L.append(f"- {e['piece'].rsplit('/', 1)[-1]} : {e['field']} attendu {e['expected']}, obtenu {e['got']}")
     lat = rep["latency"]
     L.append(f"\n## Latence ({lat['runs']} executions, {lat['repeats']} repetitions, apres prechauffage)\n")
     L.append(f"Moyenne {lat['mean_ms']} ms, mediane {lat['p50_ms']} ms, p95 {lat['p95_ms']} ms, max {lat['max_ms']} ms.\n")

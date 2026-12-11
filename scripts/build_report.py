@@ -79,6 +79,15 @@ def build() -> str:
     demo = m["demo_sample_claim"]
     demo_rows = "\n".join(f"{tt(k)} & {esc(v['ours'])} & {esc(v['expected'])} & {mark(v['match'])} \\\\"
                           for k, v in demo["checks"].items())
+    ex, exv, first = m["extraction"], m["extraction_variants"], m.get("extraction_variants_first_run")
+    fields = list(exv["fields"])
+    extr_rows = "\n".join(
+        f"{tt(k)} & {ex['fields'][k]['ok']}/{ex['fields'][k]['n']} & "
+        f"{(str(first['fields'][k]['ok']) + '/' + str(first['fields'][k]['n'])) if first else '--'} & "
+        f"{exv['fields'][k]['ok']}/{exv['fields'][k]['n']} \\\\" for k in fields)
+    extr_img = ", ".join(f"{esc(k.replace('_', ' '))} {v['ok']}/{v['n']}" for k, v in ex["fields"].items() if k not in fields)
+    first_errs = "; ".join(f"{tt(e['piece'].rsplit('/', 1)[-1])} : {esc(e['field'])} attendu {esc(e['expected'])}, "
+                           f"obtenu {esc(e['got'])}" for e in (first or {}).get("errors", []))
     scores = [e for e in m["fraud_score_distribution"] if e["score"] > 0]
     score_rows = "\n".join(f"{tt(e['claim_id'])} & {e['score']:.3f} & {esc(e['expected_route'])} \\\\" for e in scores)
     n_zero = len(m["fraud_score_distribution"]) - len(scores)
@@ -271,6 +280,23 @@ Décision : {esc(demo['decision'])} / {esc(demo['route'])} -- {esc(demo['explana
 \end{{tabular}}
 \end{{center}}
 
+\subsection*{{Extraction des champs (exact match)}}
+Vérité : valeurs réellement écrites dans chaque pièce (\texttt{{data/heldout/extraction-truth*.json}}).
+Les {ex['pieces']} pièces du kit et du held-out suivent un même gabarit ; nous avons donc ajouté
+{exv['pieces']} devis aux formats variés, dont la vérité a été committée avant la première exécution.
+
+\begin{{center}}\small
+\begin{{tabular}}{{@{{}}lrrr@{{}}}}
+\toprule Champ & Kit + held-out & Variantes, 1\textsuperscript{{re}} exécution & Variantes, après correction \\ \midrule
+{extr_rows}
+\bottomrule
+\end{{tabular}}
+\end{{center}}
+Images : {extr_img}. Erreurs de la première exécution : {first_errs}. Deux d'entre elles étaient
+\emph{{silencieuses}} (montant anglais lu 1,25\,EUR au lieu de 1250 ; sous-total HT retenu au lieu du TTC) ;
+elles ont été corrigées et sont couvertes par des tests. Les variantes ayant servi à corriger, le score
+\og après correction\fg{{}} n'est plus une mesure indépendante.
+
 \section{{Exploitation : latence, coût, pannes}}
 Latence par dossier : moyenne {lat['mean_ms']}\,ms, médiane {lat['p50_ms']}\,ms, p95 {lat['p95_ms']}\,ms,
 max {lat['max_ms']}\,ms. Coût : {esc(m['cost']['note'])}, soit {m['cost']['estimated_eur_per_claim']}\,EUR par dossier.
@@ -309,6 +335,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 python -m pytest                      # tests automatisés
 python -m vericlaim evaluate          # results/metrics.json + evaluation.md
 python scripts/build_report.py        # ce rapport
+python scripts/build_slides.py        # slides (docs/presentation_predestinato.pdf)
 bash scripts/demo.sh                  # démonstration
 \end{{verbatim}}
 \end{{document}}
@@ -321,7 +348,7 @@ def main() -> None:
     tex.write_text(build(), encoding="utf-8")
     for _ in range(2):
         proc = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", tex.name],
-                              cwd=OUT_DIR, capture_output=True, text=True)
+                              cwd=OUT_DIR, capture_output=True, text=True, errors="replace")
         if proc.returncode != 0:
             print(proc.stdout[-3000:])
             raise SystemExit("pdflatex failed")

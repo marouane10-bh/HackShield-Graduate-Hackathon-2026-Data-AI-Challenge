@@ -203,6 +203,59 @@ def demo_check(index: ContractIndex) -> dict:
             "_result": r}
 
 
+def extraction_eval(truth_file: str = "extraction-truth.json") -> dict:
+    """Field-level exact match of the document and image agents against
+    data/heldout/extraction-truth.json (values actually written in each piece)."""
+    from datetime import date as _date
+
+    from .agents import document_agent, image_agent
+    from .models import Attachment, Claim, EvidenceStore, Incident
+
+    truth = json.loads((ROOT / "data" / "heldout" / truth_file).read_text())
+    fields: dict[str, dict[str, int]] = {}
+    errors: list[dict] = []
+
+    def score(field: str, expected, got, piece: str) -> None:
+        f = fields.setdefault(field, {"ok": 0, "n": 0})
+        f["n"] += 1
+        if expected == got:
+            f["ok"] += 1
+        else:
+            errors.append({"piece": piece, "field": field, "expected": expected, "got": got})
+
+    for rel, t in truth.items():
+        kind = "image" if t["kind"] == "image" else "document"
+        claim = Claim(claim_id="EXTRACTION-TEST", policy_id="-", declared_amount_eur=1,
+                      incident=Incident(date=_date(2026, 1, 1), type="collision", description="-"),
+                      attachments=[Attachment(kind=kind, path=str(ROOT / rel), declared_ref=rel)],
+                      source_file="extraction")
+        store = EvidenceStore(claim_id="EXTRACTION-TEST")
+        runs = (image_agent if kind == "image" else document_agent).run(claim, store)
+        failed = runs[0].state.value != "ok"
+
+        def attr(key):
+            evs = store.by_attr(key)
+            return evs[0].attributes[key] if evs else None
+
+        if kind == "image":
+            score("image_usable", t["usable"], not failed, rel)
+            if t["usable"]:
+                score("damage_detected", t["damage_detected"], attr("damage_detected"), rel)
+        elif t.get("readable") is False:
+            score("document_unreadable_flagged", True, failed, rel)
+        else:
+            amount = attr("estimate_amount_eur")
+            score("estimate_amount_eur", t["estimate_amount_eur"], amount, rel)
+            score("estimate_date", t["estimate_date"], attr("estimate_date"), rel)
+            score("estimate_zone", t["estimate_zone"], attr("estimate_zone"), rel)
+            score("reference", t["reference"], attr("reference"), rel)
+            if t["estimate_amount_eur"] is None:
+                score("missing_amount_flagged", True, failed, rel)
+    for f in fields.values():
+        f["rate"] = round(f["ok"] / f["n"], 4)
+    return {"pieces": len(truth), "fields": fields, "errors": errors}
+
+
 def run_all(out: Path, repeats: int = 5) -> dict:
     index = ContractIndex(DEFAULT_CONTRACT)
     out.mkdir(parents=True, exist_ok=True)
@@ -257,6 +310,11 @@ def run_all(out: Path, repeats: int = 5) -> dict:
     demo = demo_check(index)
     write_case(out / "cases", demo.pop("_result"))
     report["demo_sample_claim"] = demo
+    report["extraction"] = extraction_eval()
+    report["extraction_variants"] = extraction_eval("extraction-truth-variants.json")
+    first = out / "extraction-variants-first-run.json"
+    if first.exists():  # frozen record, never rewritten
+        report["extraction_variants_first_run"] = json.loads(first.read_text())
     report["cost"] = {"llm_api_calls": 0, "estimated_eur_per_claim": 0.0,
                       "note": "pipeline 100% local (CPU) : aucun appel a un service payant"}
 
