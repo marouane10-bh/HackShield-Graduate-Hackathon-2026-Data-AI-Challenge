@@ -1,0 +1,107 @@
+{
+  "data/sample-claim/repair-estimate.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 1850,
+    "estimate_date": "2026-11-18",
+    "estimate_zone": "side",
+    "reference": "DEV-001"
+  },
+  "data/sample-claim/damage-left-side.svg": {
+    "kind": "image",
+    "usable": true,
+    "damage_detected": true
+  },
+  "data/sample-claim/damage-front-bumper.svg": {
+    "kind": "image",
+    "usable": true,
+    "damage_detected": false
+  },
+  "data/sample-claim/damage-rear-view.svg": {
+    "kind": "image",
+    "usable": true,
+    "damage_detected": false
+  },
+  "data/heldout/pieces/estimate-rear.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 1200,
+    "estimate_date": "2026-10-04",
+    "estimate_zone": "rear",
+    "reference": "DEV-H01"
+  },
+  "data/heldout/pieces/estimate-front.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 2100,
+    "estimate_date": "2026-09-15",
+    "estimate_zone": "front",
+    "reference": "DEV-H05"
+  },
+  "data/heldout/pieces/estimate-side-door.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 1650,
+    "estimate_date": "2026-10-21",
+    "estimate_zone": "side",
+    "reference": "DEV-H08"
+  },
+  "data/heldout/pieces/estimate-side-small.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 2000,
+    "estimate_date": "2026-08-30",
+    "estimate_zone": "side",
+    "reference": "DEV-H09"
+  },
+  "data/heldout/pieces/estimate-early.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 900,
+    "estimate_date": "2026-03-14",
+    "estimate_zone": "rear",
+    "reference": "DEV-H13"
+  },
+  "data/heldout/pieces/estimate-no-amount.txt": {
+    "kind": "document",
+    "estimate_amount_eur": null,
+    "estimate_date": "2026-10-02",
+    "estimate_zone": "side",
+    "reference": "DEV-H16"
+  },
+  "data/heldout/pieces/estimate-front.pdf": {
+    "kind": "document",
+    "estimate_amount_eur": 1340,
+    "estimate_date": "2026-11-03",
+    "estimate_zone": "front",
+    "reference": "DEV-H12"
+  },
+  "data/heldout/pieces/estimate-unreadable.pdf": {
+    "kind": "document",
+    "readable": false
+  },
+  "data/heldout/pieces/rear-damage.svg": {
+    "kind": "image",
+    "usable": true,
+    "damage_detected": true
+  },
+  "data/heldout/pieces/front-damage.svg": {
+    "kind": "image",
+    "usable": true,
+    "damage_detected": true
+  },
+  "data/heldout/pieces/side-door-damage.svg": {
+    "kind": "image",
+    "usable": true,
+    "damage_detected": true
+  },
+  "data/heldout/pieces/side-scratch-small.svg": {
+    "kind": "image",
+    "usable": true,
+    "damage_detected": true
+  },
+  "data/heldout/pieces/blank-photo.svg": {
+    "kind": "image",
+    "usable": false,
+    "damage_detected": null
+  },
+  "data/heldout/pieces/corrupted-photo.svg": {
+    "kind": "image",
+    "usable": false,
+    "damage_detected": null
+  }
+}

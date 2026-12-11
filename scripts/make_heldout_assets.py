@@ -80,7 +80,47 @@ def main() -> None:
         "DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION", "Reference: DEV-H12", "Vehicule: modele fictif VC-03",
         "Zone: pare-chocs avant", "Montant total TTC: 1340 EUR", "Date du devis: 2026-11-03"]))
     (OUT / "photo-notes.docx").write_bytes(b"PK\x03\x04 not a real docx")
-    print(f"wrote {len(files) + 3} files to {OUT}")
+    write_truth()
+    print(f"wrote {len(files) + 3} files and extraction-truth.json to {OUT}")
+
+
+# Ground truth of what each piece actually contains (the values written above),
+# used to measure field extraction. Kit pieces are described from their content.
+def _doc(amount, date, zone, ref):
+    return {"kind": "document", "estimate_amount_eur": amount, "estimate_date": date, "estimate_zone": zone,
+            "reference": ref}
+
+
+def _img(damaged, usable=True):
+    return {"kind": "image", "usable": usable, "damage_detected": damaged if usable else None}
+
+
+TRUTH = {
+    "data/sample-claim/repair-estimate.txt": _doc(1850, "2026-11-18", "side", "DEV-001"),
+    "data/sample-claim/damage-left-side.svg": _img(True),
+    "data/sample-claim/damage-front-bumper.svg": _img(False),
+    "data/sample-claim/damage-rear-view.svg": _img(False),
+    "data/heldout/pieces/estimate-rear.txt": _doc(1200, "2026-10-04", "rear", "DEV-H01"),
+    "data/heldout/pieces/estimate-front.txt": _doc(2100, "2026-09-15", "front", "DEV-H05"),
+    "data/heldout/pieces/estimate-side-door.txt": _doc(1650, "2026-10-21", "side", "DEV-H08"),
+    "data/heldout/pieces/estimate-side-small.txt": _doc(2000, "2026-08-30", "side", "DEV-H09"),
+    "data/heldout/pieces/estimate-early.txt": _doc(900, "2026-03-14", "rear", "DEV-H13"),
+    "data/heldout/pieces/estimate-no-amount.txt": _doc(None, "2026-10-02", "side", "DEV-H16"),
+    "data/heldout/pieces/estimate-front.pdf": _doc(1340, "2026-11-03", "front", "DEV-H12"),
+    "data/heldout/pieces/estimate-unreadable.pdf": {"kind": "document", "readable": False},
+    "data/heldout/pieces/rear-damage.svg": _img(True),
+    "data/heldout/pieces/front-damage.svg": _img(True),
+    "data/heldout/pieces/side-door-damage.svg": _img(True),
+    "data/heldout/pieces/side-scratch-small.svg": _img(True),
+    "data/heldout/pieces/blank-photo.svg": _img(None, usable=False),
+    "data/heldout/pieces/corrupted-photo.svg": _img(None, usable=False),
+}
+
+
+def write_truth() -> None:
+    import json
+
+    (OUT.parent / "extraction-truth.json").write_text(json.dumps(TRUTH, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

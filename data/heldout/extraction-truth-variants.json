@@ -1,0 +1,58 @@
+{
+  "data/heldout/pieces/variants/v1-fr-comma.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 1850.0,
+    "estimate_date": "2026-10-02",
+    "estimate_zone": "side",
+    "reference": "DEV-V01"
+  },
+  "data/heldout/pieces/variants/v2-fr-thousands.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 2340.5,
+    "estimate_date": "2026-09-12",
+    "estimate_zone": "rear",
+    "reference": "DEV-V02"
+  },
+  "data/heldout/pieces/variants/v3-en.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 1250.0,
+    "estimate_date": "2026-10-05",
+    "estimate_zone": "front",
+    "reference": "Q-7781"
+  },
+  "data/heldout/pieces/variants/v4-date-fr.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 760.0,
+    "estimate_date": "2026-10-05",
+    "estimate_zone": "side",
+    "reference": "DEV-V04"
+  },
+  "data/heldout/pieces/variants/v5-net.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 980.0,
+    "estimate_date": "2026-11-02",
+    "estimate_zone": "front",
+    "reference": "DEV-V05"
+  },
+  "data/heldout/pieces/variants/v6-subtotal.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 1200.0,
+    "estimate_date": "2026-10-20",
+    "estimate_zone": "side",
+    "reference": "DEV-V06"
+  },
+  "data/heldout/pieces/variants/v7-pieces.txt": {
+    "kind": "document",
+    "estimate_amount_eur": 1430.0,
+    "estimate_date": "2026-10-08",
+    "estimate_zone": "front",
+    "reference": "DEV-V07"
+  },
+  "data/heldout/pieces/variants/v8-pdf-fr.pdf": {
+    "kind": "document",
+    "estimate_amount_eur": 1120.0,
+    "estimate_date": "2026-11-10",
+    "estimate_zone": "side",
+    "reference": "DEV-V08"
+  }
+}

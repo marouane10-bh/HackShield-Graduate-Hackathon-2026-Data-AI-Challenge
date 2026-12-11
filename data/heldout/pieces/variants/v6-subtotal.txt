@@ -1,0 +1,7 @@
+DEVIS DE REPARATION (synthetique)
+Reference: DEV-V06
+Zone: portiere arriere gauche
+Sous-total HT: 1000 EUR
+TVA 20%: 200 EUR
+Total TTC: 1200 EUR
+Date du devis: 2026-10-20

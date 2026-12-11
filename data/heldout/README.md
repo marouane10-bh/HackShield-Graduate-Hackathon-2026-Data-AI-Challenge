@@ -17,3 +17,13 @@ truth. `CLM-HO-009` follows a team threshold (10-25 % amount gap = ambiguity),
 not a contract clause. `fraud_risk = null` means "not labelled".
 
 All names, identifiers, amounts and events are fictional.
+
+## Extraction truth
+
+- `extraction-truth.json`: what each kit and held-out piece really contains
+  (written by `scripts/make_heldout_assets.py`). These estimates share one
+  template, so a perfect score there says little.
+- `extraction-truth-variants.json` + `pieces/variants/`: 8 estimates in other
+  formats (French/English amounts, sub-total before total, dd/mm/yyyy, other
+  labels). Truth committed **before** the extractor was first run on them; the
+  first-run score is recorded in `results/extraction-variants-first-run.json`.
