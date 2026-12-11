@@ -1,0 +1,280 @@
+[
+  {
+    "claim_id": "CLM-HO-001",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-03",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 1200,
+    "attachments": [
+      "pieces/rear-damage.svg",
+      "pieces/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-002",
+    "policy_id": "POL-H-B",
+    "incident": {
+      "date": "2026-09-10",
+      "type": "collision",
+      "description": "Side impact in a car park."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/side-door-damage.svg",
+      "pieces/estimate-side-door.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-003",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-12",
+      "type": "theft",
+      "description": "Vehicle stolen from the street."
+    },
+    "estimated_amount_eur": 8000,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-004",
+    "policy_id": "POL-H-C",
+    "incident": {
+      "date": "2026-09-14",
+      "type": "collision",
+      "description": "Front impact against a post."
+    },
+    "estimated_amount_eur": 2100,
+    "attachments": [
+      "pieces/front-damage.svg",
+      "pieces/estimate-front.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-005",
+    "policy_id": "POL-H-E",
+    "incident": {
+      "date": "2026-09-14",
+      "type": "collision",
+      "description": "Front impact against a post."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "pieces/front-damage.svg",
+      "pieces/estimate-front.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-006",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-20",
+      "type": "collision",
+      "description": "Side impact in a car park."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/side-door-damage.svg",
+      "pieces/estimate-unreadable.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-007",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-20",
+      "type": "collision",
+      "description": "Side impact in a car park."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/blank-photo.svg",
+      "pieces/estimate-side-door.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-008",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-20",
+      "type": "collision",
+      "description": "Front impact at low speed."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/side-door-damage.svg",
+      "pieces/estimate-side-door.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-009",
+    "policy_id": "POL-H-E",
+    "incident": {
+      "date": "2026-08-29",
+      "type": "collision",
+      "description": "Side scrape against a wall."
+    },
+    "estimated_amount_eur": 2360,
+    "attachments": [
+      "pieces/side-scratch-small.svg",
+      "pieces/estimate-side-small.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-010",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "type": "collision",
+      "description": "Side impact in a car park."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/side-door-damage.svg",
+      "pieces/estimate-side-door.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-011",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-20",
+      "type": "collision",
+      "description": "Side impact in a car park."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/side-door-damage.svg",
+      "pieces/photo-notes.docx"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-012",
+    "policy_id": "POL-H-E",
+    "incident": {
+      "date": "2026-11-02",
+      "type": "collision",
+      "description": "Front collision with a bollard."
+    },
+    "estimated_amount_eur": 1340,
+    "attachments": [
+      "pieces/front-damage.svg",
+      "pieces/estimate-front.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-013",
+    "policy_id": "POL-H-D",
+    "incident": {
+      "date": "2026-03-12",
+      "type": "collision",
+      "description": "Rear impact while reversing."
+    },
+    "estimated_amount_eur": 900,
+    "attachments": [
+      "pieces/rear-damage.svg",
+      "pieces/estimate-early.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-014",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-01",
+      "type": "mechanical_failure",
+      "description": "Gearbox failure on the motorway."
+    },
+    "estimated_amount_eur": 2500,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-015",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-20",
+      "type": "collision",
+      "description": "Side impact in a car park."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/side-door-damage.svg",
+      "pieces/estimate-missing.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-016",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-01",
+      "type": "collision",
+      "description": "Side impact in a car park."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/side-door-damage.svg",
+      "pieces/estimate-no-amount.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-017",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-20",
+      "type": "collision",
+      "description": "Side impact in a car park."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "pieces/corrupted-photo.svg",
+      "pieces/estimate-side-door.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-018",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-08-29",
+      "type": "collision",
+      "description": "Side scrape against a wall."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "pieces/side-scratch-small.svg",
+      "pieces/estimate-side-small.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HO-019",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-11-05",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 1200,
+    "attachments": [
+      "pieces/rear-damage.svg",
+      "pieces/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]
